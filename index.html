@@ -1,1 +1,182 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173b2e">
+<title>ALAF Activity Hub | Standalone OAuth Test</title>
+<style>
+
+:root{--navy:#173b2e;--navy2:#24533f;--teal:#6f9f69;--teal2:#e7f1e4;--ink:#20372c;--muted:#718276;--bg:#f3f6f0;--line:#e1e8dd;--white:#fff;--red:#c9564f;--amber:#c88c36;--shadow:0 12px 30px rgba(27,58,42,.08);--forest:#10291f;--leaf:#8eb77b;--earth:#b99b70}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.sidebar{background:linear-gradient(180deg,#10291f,#173b2e 58%,#1b4232);color:#fff;padding:22px 16px;display:flex;flex-direction:column;gap:24px}.brand{display:flex;align-items:center;gap:11px;padding:4px 8px}.brand-mark{width:42px;height:42px;border-radius:13px;background:var(--teal);display:grid;place-items:center;color:var(--navy);font-weight:900;font-size:20px}.brand strong{display:block;font-size:15px;letter-spacing:.4px}.brand small{color:#a8c3d1;font-size:10px;letter-spacing:1.2px}.nav-label{font-size:10px;color:#83a1b2;text-transform:uppercase;letter-spacing:1.4px;padding:0 12px;margin:4px 0}.nav{display:grid;gap:5px}.nav button{background:transparent;color:#c5d5de;text-align:left;padding:12px;border-radius:10px;display:flex;gap:12px;align-items:center;font-size:13px}.nav button:hover,.nav button.active{background:#28543f;color:#fff}.nav button.active{box-shadow:inset 3px 0 #a6ca8b}.nav .ico{width:19px;text-align:center;font-size:16px}.side-foot{margin-top:auto;border-top:1px solid #294657;padding:15px 9px;color:#a9bfcb;font-size:11px;line-height:1.6}.main{min-width:0}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:5}.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--ink)}.top-actions{display:flex;align-items:center;gap:10px}.pill{background:#e7f1e4;color:#356b43;border-radius:30px;padding:7px 11px;font-size:11px;font-weight:700}.avatar{width:34px;height:34px;border-radius:50%;background:var(--navy2);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}.content{padding:28px 30px;max-width:1500px;margin:auto}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:22px}.page-head h1{font-size:25px;margin:0 0 6px;color:var(--navy)}.page-head p{margin:0;color:var(--muted);font-size:13px}.btn{padding:10px 14px;border-radius:9px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:7px}.btn-primary{background:var(--navy);color:#fff}.btn-primary:hover{background:#28543f}.btn-teal{background:#cfe0bf;color:#23432e}.btn-light{background:#edf3f6;color:var(--ink)}.btn-danger{background:#fff0ef;color:var(--red)}.btn-sm{padding:7px 10px;font-size:11px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}.metric{display:flex;justify-content:space-between;align-items:flex-start}.metric .label{font-size:11px;color:var(--muted);font-weight:600}.metric .value{font-size:29px;font-weight:800;color:var(--navy);margin-top:9px}.metric .symbol{width:38px;height:38px;border-radius:11px;background:var(--teal2);display:grid;place-items:center;font-size:18px}.metric .note{font-size:10px;color:#8999a5;margin-top:5px}.grid-main{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px;box-shadow:var(--shadow);min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.panel h3{font-size:14px;margin:0;color:var(--navy)}.sub{font-size:11px;color:var(--muted)}.bar-chart{height:210px;display:flex;align-items:end;gap:12px;padding:12px 8px 0;border-bottom:1px solid var(--line)}.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:end}.bar{width:min(34px,70%);background:linear-gradient(180deg,#7fae70,#c4d9a8);border-radius:6px 6px 2px 2px;min-height:3px}.bar-col small{font-size:10px;color:var(--muted)}.recent-list{display:grid;gap:0}.recent-item{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid #edf1f3}.recent-item:last-child{border:0}.datebox{width:42px;height:43px;border-radius:9px;background:#edf4e9;color:#477b4b;display:grid;place-items:center;flex-shrink:0;font-size:10px;font-weight:800;text-align:center}.datebox b{font-size:16px;display:block}.recent-item strong{font-size:12px;display:block;margin:2px 0 4px}.recent-item small{font-size:10px;color:var(--muted)}.view{display:none}.view.active{display:block}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:11px;font-weight:700;color:#52697a}.field input,.field select,.field textarea,.toolbar input,.toolbar select{width:100%;border:1px solid #dce5ea;border-radius:8px;padding:10px 11px;background:#fff;color:var(--ink);font-size:12px;outline:none}.field input:focus,.field select:focus,.field textarea:focus,.toolbar input:focus{border-color:#7fae70;box-shadow:0 0 0 3px #7fae7020}.field textarea{min-height:95px;resize:vertical}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.span-2{grid-column:1/-1}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:720px}th{background:#f6f9fa;text-align:left;font-size:10px;color:#607585;text-transform:uppercase;letter-spacing:.5px;padding:12px}td{padding:12px;border-top:1px solid #edf1f3;font-size:11px}td strong{font-size:12px}.status{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:700;background:#edf3f6;color:#536a7b}.status.approved{background:#e7f7ee;color:#24834b}.status.draft{background:#fff5df;color:#a46a0a}.status.pending{background:#eaf3ff;color:#2869a9}.actions{display:flex;gap:5px}.empty{text-align:center;padding:35px;color:var(--muted);font-size:12px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}.preview{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}.preview-head{display:flex;align-items:center;gap:9px;margin-bottom:12px}.social-icon{width:31px;height:31px;border-radius:9px;background:#eaf1ff;display:grid;place-items:center;color:#2365b6;font-weight:900}.social-icon.ig{background:#f9eafa;color:#b13a89}.preview-image{width:100%;height:145px;background:linear-gradient(135deg,#d9eee9,#a9c9d1);border-radius:8px;display:grid;place-items:center;color:#51717b;font-size:12px;overflow:hidden}.preview-image img{width:100%;height:100%;object-fit:cover}.preview p{font-size:11px;line-height:1.6;color:#52697a}.schedule-row{display:grid;grid-template-columns:1fr 170px 130px auto;gap:9px;align-items:center;padding:11px 0;border-bottom:1px solid #edf1f3;font-size:11px}.schedule-row:last-child{border:0}.notice{padding:12px 14px;border-radius:9px;background:#fff7e8;border:1px solid #f2dfb7;color:#805d19;font-size:11px;line-height:1.55;margin-bottom:15px}.notice.info{background:#edf7fb;border-color:#d6eaf3;color:#315e75}.modal-backdrop{position:fixed;inset:0;background:#071a27a8;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{width:min(720px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:16px;padding:22px;box-shadow:0 25px 70px #0004}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h2{margin:0;font-size:18px;color:var(--navy)}.close{background:#eef3f5;border-radius:8px;width:32px;height:32px;font-size:18px}.toast{position:fixed;right:22px;bottom:22px;background:var(--navy);color:#fff;padding:12px 17px;border-radius:10px;box-shadow:var(--shadow);font-size:12px;z-index:50;display:none}.toast.show{display:block}.file-label{display:inline-flex}.file-label input{display:none}.footnote{font-size:10px;color:var(--muted);line-height:1.6;margin-top:14px}.photo-thumb{width:44px;height:34px;object-fit:cover;border-radius:5px}.settings-box{display:grid;grid-template-columns:1fr 1fr;gap:14px}.settings-item{padding:15px;border:1px solid var(--line);border-radius:10px}.settings-item b{font-size:12px}.settings-item p{font-size:11px;color:var(--muted);line-height:1.5}.mobile-menu{display:none}.brand-mark{background:linear-gradient(145deg,#c9dfb6,#8eb77b);color:#173b2e;box-shadow:0 7px 18px #081b1255}.sidebar{box-shadow:8px 0 28px #10291f18}.topbar{backdrop-filter:blur(14px);background:rgba(255,255,255,.92)}.card,.panel{transition:transform .18s ease,box-shadow .18s ease}.card:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(27,58,42,.12)}.page-head h1{letter-spacing:-.5px}.metric .symbol{background:linear-gradient(145deg,#edf4e8,#dcebd3);color:#477b4b}.section-kicker{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#8ba18d;font-weight:800}.centre-chip{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border-radius:30px;background:#edf4e9;color:#355d3c;font-size:11px;font-weight:800}.centre-dot{width:7px;height:7px;border-radius:50%;background:#76a66c}.centre-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.centre-card{border:1px solid var(--line);background:linear-gradient(145deg,#fff,#f7faf4);border-radius:14px;padding:16px;cursor:pointer;transition:.18s}.centre-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#b7cdaa}.centre-card b{font-size:17px;color:var(--navy)}.centre-card small{display:block;color:var(--muted);margin-top:6px;font-size:10px}.centre-card .centre-icon{width:35px;height:35px;border-radius:11px;background:#e7f1e4;color:#477b4b;display:grid;place-items:center;margin-bottom:12px;font-size:17px}.top-centre{display:flex;align-items:center;gap:8px}.top-centre select{border:1px solid #dce5d8;background:#f8fbf6;border-radius:30px;padding:8px 12px;font-size:11px;color:#35523c;max-width:160px}.user-label{font-size:11px;color:#526b59}@media(max-width:900px){.centre-cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:540px){.centre-cards{grid-template-columns:1fr 1fr}.top-centre select{max-width:118px}.user-label{display:none}}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:fixed;left:-260px;top:0;bottom:0;width:250px;z-index:15;transition:.25s}.sidebar.open{left:0}.mobile-menu{display:inline-flex}.cards{grid-template-columns:repeat(2,1fr)}.grid-main,.two-col{grid-template-columns:1fr}.content{padding:22px 16px}.topbar{padding:0 16px}.settings-box{grid-template-columns:1fr}}
+@media(max-width:540px){.cards{gap:9px}.card{padding:13px}.metric .value{font-size:24px}.page-head{flex-direction:column}.form-grid{grid-template-columns:1fr}.span-2{grid-column:auto}.schedule-row{grid-template-columns:1fr 1fr}.top-actions .pill{display:none}}
+@media print{.sidebar,.topbar,.page-head .btn,.toolbar,.actions,.footnote{display:none!important}.app{display:block}.content{padding:0}.panel,.card{box-shadow:none}}
+
+/* v2.1 - pratonton posting dalam borang aktiviti */
+.posting-setup{grid-column:1/-1;border:1px solid #dce8d7;border-radius:14px;padding:16px;background:linear-gradient(145deg,#fbfdf9,#f1f7ed);margin:5px 0 8px}
+.posting-setup-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.posting-setup-head h3{margin:0 0 4px;color:#173b2e;font-size:14px}
+.posting-setup-head p{margin:0;color:#718276;font-size:11px;line-height:1.5}
+.posting-badge{white-space:nowrap;border-radius:30px;background:#e3efdc;color:#356b43;padding:6px 10px;font-size:10px;font-weight:800}
+.posting-preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.posting-preview-card{border:1px solid #e0e8dd;border-radius:12px;background:#fff;padding:12px;min-width:0;transition:.18s}
+.posting-preview-card.is-muted{opacity:.43;filter:grayscale(.65)}
+/* v2.6 multi-photo gallery: preserve the full image instead of cropping */
+.preview-image{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:5px;background:#f3f6f1;min-height:160px;height:auto;max-height:280px;align-content:center}
+.preview-image img{width:100%;height:130px;max-height:100%;object-fit:contain!important;background:#eef2eb;border-radius:5px}
+.posting-preview-card .preview-image{height:230px;max-height:230px;overflow:auto}
+.posting-preview-card .preview-image img{height:100%;min-height:100px;object-fit:contain!important}
+#photoGallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:9px;margin-top:10px}
+.photo-gallery-item{position:relative;border:1px solid #dce5da;border-radius:9px;padding:5px;background:#f8faf7;min-width:0}
+.photo-gallery-item img{width:100%;height:88px;object-fit:contain;background:#edf1eb;border-radius:5px}
+.photo-gallery-item button{width:100%;margin-top:5px;padding:5px;border-radius:6px;background:#fff0ef;color:#a23c36;font-size:10px;font-weight:700}
+.photo-folder-note{display:block;margin-top:8px;padding:8px 10px;border-radius:7px;background:#edf5e9;color:#456a43;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:760px){.posting-preview-card .preview-image{height:220px}.preview-image img{height:110px}}
+.posting-preview-card .preview-image{height:160px;margin-top:9px}
+.posting-preview-card .preview-copy{font-size:11px;line-height:1.6;color:#43584b;white-space:pre-wrap;overflow-wrap:anywhere;max-height:125px;overflow:auto;margin:10px 0 0}
+.posting-preview-card .preview-handle{font-size:10px;color:#7a8b7d}
+.posting-preview-card .preview-top{display:flex;align-items:center;gap:8px}
+.posting-preview-card .preview-top b{font-size:11px}
+.posting-preview-card .preview-avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;background:#2467b2}
+.posting-preview-card.ig-card .preview-avatar{background:linear-gradient(135deg,#7c3fbd,#e34f75,#f6a23a)}
+.posting-preview-card .preview-label{font-size:9px;color:#87958a;margin-left:auto;text-transform:uppercase;letter-spacing:.6px}
+.posting-preview-note{font-size:10px;color:#748477;line-height:1.5;margin-top:9px}
+@media(max-width:760px){.posting-preview-grid{grid-template-columns:1fr}.posting-preview-card .preview-image{height:185px}.posting-setup{padding:12px}.posting-setup-head{display:block}.posting-badge{display:inline-block;margin-top:8px}}
+
+
+/* v2.2 - aliran kelulusan posting admin */
+.approval-board{margin:16px 0;border:1px solid #dce8d7;border-radius:14px;padding:15px;background:linear-gradient(145deg,#fbfdf9,#f0f6ed)}
+.approval-board-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.approval-board-head h3{margin:0;color:#173b2e;font-size:14px}
+.approval-counter{border-radius:30px;padding:5px 10px;background:#fff1d8;color:#875b14;font-size:10px;font-weight:800}
+.approval-item{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(120px,.7fr) auto;align-items:center;gap:12px;background:#fff;border:1px solid #e2e9df;border-radius:11px;padding:12px;margin-top:8px}
+.approval-item b{font-size:12px;color:#254536}
+.approval-meta{font-size:10px;color:#7b897e;margin-top:4px;line-height:1.5}
+.approval-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.approval-pill{display:inline-flex;padding:5px 8px;border-radius:20px;background:#fff1d8;color:#895d18;font-size:9px;font-weight:800}
+.review-modal{width:min(720px,calc(100vw - 28px));max-height:90vh;overflow:auto}
+.review-hint{background:#f1f6ee;border:1px solid #dce8d7;border-radius:9px;padding:10px;color:#55705d;font-size:11px;line-height:1.5;margin-bottom:12px}
+@media(max-width:700px){.approval-item{grid-template-columns:1fr}.approval-actions{justify-content:flex-start}.approval-board{padding:11px}}
+
+
+/* v2.3 - landing page login */
+body:not(.authenticated) .app{display:none}
+body.authenticated .app{display:grid}
+.login-shell{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(380px,.95fr);background:#f1f5ed}
+.login-visual{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,5vw,70px);color:#fff;background:linear-gradient(145deg,rgba(10,37,26,.96),rgba(23,59,46,.86)),radial-gradient(circle at 15% 20%,#628d5b,transparent 45%)}
+.login-visual:before,.login-visual:after{content:"";position:absolute;border:1px solid rgba(220,242,207,.13);border-radius:50%;width:560px;height:560px;right:-190px;bottom:-180px}
+.login-visual:after{width:390px;height:390px;right:-105px;bottom:-95px}
+.login-brand{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.login-brand-mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#d3e6bd,#8eb77b);color:#173b2e;display:grid;place-items:center;font-size:24px;font-weight:900}
+.login-brand b{display:block;letter-spacing:.7px;font-size:15px}
+.login-brand small{font-size:10px;color:#c0d5bf;letter-spacing:1.4px}
+.login-message{position:relative;z-index:1;max-width:600px;margin:60px 0}
+.login-kicker{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c6ddb5;font-weight:800}
+.login-message h1{font-size:clamp(34px,4.5vw,60px);line-height:1.05;letter-spacing:-1.8px;margin:16px 0}
+.login-message p{font-size:14px;line-height:1.8;color:#d1dfd1;max-width:460px}
+.login-features{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.login-feature{border:1px solid #ffffff25;background:#ffffff0c;border-radius:30px;padding:9px 12px;font-size:10px;color:#e4eee1;backdrop-filter:blur(10px)}
+.login-footer{position:relative;z-index:1;color:#b4cbb7;font-size:10px;line-height:1.7}
+.login-panel-wrap{display:grid;place-items:center;padding:28px}
+.login-panel{width:min(440px,100%);background:#fff;border:1px solid #e1e9dc;border-radius:22px;padding:clamp(22px,4vw,38px);box-shadow:0 24px 70px rgba(23,59,46,.12)}
+.login-panel h2{margin:0 0 7px;color:#173b2e;font-size:25px;letter-spacing:-.5px}
+.login-panel .login-sub{color:#718276;font-size:12px;line-height:1.6;margin:0 0 22px}
+.login-role-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 18px}
+.login-role{position:relative;border:1px solid #dce7d8;border-radius:12px;padding:13px;background:#fbfdf9;cursor:pointer;transition:.18s}
+.login-role input{position:absolute;opacity:0}
+.login-role:has(input:checked){border-color:#6d9c67;background:#edf5e9;box-shadow:0 0 0 3px #7fae7020}
+.login-role b{display:block;color:#254936;font-size:12px;margin-top:7px}
+.login-role small{font-size:10px;color:#7b8b7d;line-height:1.4}
+.login-role .role-icon{font-size:20px}
+.login-field{display:grid;gap:6px;margin:13px 0}
+.login-field label{font-size:11px;font-weight:800;color:#526b59}
+.login-field input,.login-field select{width:100%;padding:12px;border:1px solid #dce5da;border-radius:9px;font-size:12px;color:#20372c;background:#fff;outline:none}
+.login-field input:focus,.login-field select:focus{border-color:#7fae70;box-shadow:0 0 0 3px #7fae7020}
+.login-submit{width:100%;justify-content:center;padding:13px;margin-top:8px}
+.login-note{font-size:10px;color:#8a968b;line-height:1.6;text-align:center;margin:15px 0 0}
+.login-error{display:none;background:#fff0ed;color:#a4463d;border:1px solid #f4d1cb;padding:9px 11px;border-radius:8px;font-size:11px;margin:10px 0}
+.login-error.show{display:block}
+.top-user{display:flex;align-items:center;gap:7px;font-size:11px;color:#526b59}
+.logout-btn{background:#edf3e9;color:#355a3e;border-radius:8px;padding:8px 10px;font-size:11px;font-weight:800}
+@media(max-width:850px){.login-shell{grid-template-columns:1fr}.login-visual{min-height:290px;padding:25px}.login-message{margin:35px 0 20px}.login-message h1{font-size:37px}.login-footer{display:none}.login-panel-wrap{padding:22px}.login-visual:before,.login-visual:after{width:300px;height:300px}}
+@media(max-width:480px){.login-panel{padding:22px;border-radius:17px}.login-role-grid{gap:7px}.login-role{padding:10px}.top-user .user-name{display:none}}
+
+
+.standalone-note{margin-top:15px;padding:11px 12px;background:#f4f7f1;border:1px solid #e0e9da;border-radius:9px;color:#637363;font-size:10px;line-height:1.6;text-align:left}
+.standalone-result{margin:12px 0;padding:13px;border:1px solid #cfe2c8;background:#f1f8ed;border-radius:10px;color:#244b31;font-size:11px;line-height:1.7;text-align:left;overflow-wrap:anywhere}
+.standalone-result b{font-size:12px}
+.standalone-result .warn{color:#8b5c16}
+</style>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+<section class="login-shell" id="loginScreen">
+ <div class="login-visual">
+  <div class="login-brand"><div class="login-brand-mark">✿</div><div><b>ALAF ACTIVITY HUB</b><small>ALAF (PUSAT PENGURUSAN MAKMAL ALAMI DAN FIZIKAL UKM)</small></div></div>
+  <div class="login-message">
+   <div class="login-kicker">Pengurusan aktiviti bersepadu</div>
+   <h1>Aktiviti terurus.<br>Impak lebih luas.</h1>
+   <p>Platform pengurusan program, aktiviti penyelidikan dan kandungan media sosial ALAF-UKM dalam satu ruang kerja digital.</p>
+   <div class="login-features"><span class="login-feature">✦ Pengurusan empat pusat</span><span class="login-feature">✦ Semakan posting Admin</span><span class="login-feature">✦ Laporan berpusat</span></div>
+  </div>
+  <div class="login-footer">ALAF (Pusat Pengurusan Makmal Alami dan Fizikal UKM)<br><b>UNIVERSITI KEBANGSAAN MALAYSIA</b><br>Ilmu, Mutu dan Budi</div>
+ </div>
+ <div class="login-panel-wrap">
+  <div class="login-panel">
+   <div class="section-kicker">Akses berdaftar</div>
+   <h2>Log masuk</h2>
+   <p class="login-sub">Gunakan akaun Google yang telah didaftarkan dan diaktifkan oleh Admin ALAF.</p>
+   <div id="googleSignInButton" style="min-height:46px;display:flex;align-items:center;justify-content:center;margin:20px 0 14px"></div>
+   <div class="login-error" id="loginError"></div>
+   <div id="testResult" class="standalone-result" hidden></div>
+   <div class="standalone-note"><b>Prototaip HTML Standalone</b><br>Ujian ini hanya mengesahkan sama ada Google Identity Services boleh memulangkan credential dalam persekitaran browser semasa. Ia belum menyemak akaun dalam USERS atau memberikan akses kepada Google Sheets/Drive.</div>
+   <p class="login-note">Akses diberikan berdasarkan rekod pengguna dalam pangkalan data ALAF Activity Hub. Akaun luar UKM juga dibenarkan jika didaftarkan oleh Admin.</p>
+   <p class="login-note" style="margin-top:8px">Jika butang Google tidak dipaparkan, semak konfigurasi Google OAuth Client ID dan deployment aplikasi.</p>
+  </div>
+ </div>
+</section>
+<script>
+// OAuth Client ID yang sama seperti versi produksi. Tiada perubahan pada projek Apps Script.
+const GOOGLE_CLIENT_ID = '985999236526-ibpumdf7vjr20asle4lqd02ruspsjbgi.apps.googleusercontent.com';
+const $ = id => document.getElementById(id);
+function showLoginError(message){ $('loginError').textContent=message; $('loginError').classList.add('show'); }
+function decodeJwtPayload(token){
+  try {
+    const part=token.split('.')[1];
+    const base64=part.replace(/-/g,'+').replace(/_/g,'/');
+    const padded=base64+'='.repeat((4-base64.length%4)%4);
+    const bytes=Uint8Array.from(atob(padded),c=>c.charCodeAt(0));
+    return JSON.parse(new TextDecoder().decode(bytes));
+  } catch(e){ throw new Error('Credential diterima tetapi kandungan token tidak dapat dibaca.'); }
+}
+function initialiseGoogleSignIn(){
+  if(!window.google || !google.accounts || !google.accounts.id){ setTimeout(initialiseGoogleSignIn,300); return; }
+  google.accounts.id.initialize({
+    client_id: GOOGLE_CLIENT_ID,
+    callback: handleGoogleCredential,
+    auto_select: false,
+    cancel_on_tap_outside: true
+  });
+  google.accounts.id.renderButton($('googleSignInButton'),{
+    theme:'outline',size:'large',shape:'rectangular',text:'signin_with',logo_alignment:'left',width:320
+  });
+}
+function handleGoogleCredential(response){
+  $('loginError').classList.remove('show');
+  if(!response || !response.credential){ showLoginError('Google tidak memulangkan credential.'); return; }
+  try {
+    const claims=decodeJwtPayload(response.credential);
+    const email=String(claims.email||'Tidak dinyatakan');
+    const name=String(claims.name||'Pengguna Google');
+    const verified=String(claims.email_verified)==='true';
+    $('testResult').hidden=false;
+    $('testResult').innerHTML='<b>Credential Google berjaya diterima oleh browser.</b><br>Nama: '+escapeHtml(name)+'<br>E-mel: '+escapeHtml(email)+'<br>E-mel disahkan (claim): '+(verified?'Ya':'Tidak')+'<br>Origin browser: '+escapeHtml(location.origin||'(origin kosong / file://)')+'<br><br><span class="warn"><b>Perhatian:</b> Ini bukan pengesahan backend. Peranan Admin/User, status akaun dan kebenaran akses BELUM disahkan. Jangan gunakan prototaip ini untuk operasi sebenar.</span>';
+  } catch(e){ showLoginError(e.message||'Ujian gagal.'); }
+}
+function escapeHtml(value){ return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+window.addEventListener('load', initialiseGoogleSignIn);
+</script>
+</body>
+</html>
 
