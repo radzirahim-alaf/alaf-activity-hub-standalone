@@ -575,7 +575,6 @@ function changeMonth(n){calendarDate.setMonth(calendarDate.getMonth()+n);renderC
 function generateCaption(){const a=scopedActivities().find(x=>x.id===$('socialActivity').value);if(!a){toast('Pilih rekod aktiviti dahulu.');return}const organizerLine=a.organizer?`\n🤝 Penganjur: ${a.organizer}`:'';const cap=`${a.title}\n\n${a.description||'Program dan aktiviti anjuran ALAF-UKM.'}\n\n📍 ${a.location||a.centre}\n📅 ${fmtDate(a.date)}\n👥 ${a.participants} peserta${organizerLine}\n\n#ALAFUKM #UKM #MakmalAlami #Kelestarian #Penyelidikan`; $('socialCaption').value=cap;updatePreview();toast('Kapsyen berjaya dijana.')}
 function updatePreview(){const v=$('socialCaption').value||'Kapsyen posting akan dipaparkan di sini.';$('fbPreview').textContent=v;$('igPreview').textContent=v;const a=scopedActivities().find(x=>x.id===$('socialActivity').value);const photos=a?(Array.isArray(a.photos)&&a.photos.length?a.photos:(a.photo?[a.photo]:[])):[];['socialImage','igImage'].forEach(id=>renderPreviewImages(id,photos))}
 $('socialCaption').addEventListener('input',updatePreview);$('socialActivity').addEventListener('change',updatePreview);
-async 
 async function savePost(){
  if(activeCentre==='ALL'){toast('Sila pilih satu pusat dahulu pada pemilih pusat di bahagian atas.');return}
  const a=scopedActivities().find(x=>x.id===$('socialActivity').value);
