@@ -4,9 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#173b2e">
-<title>ALAF Activity Hub | Standalone OAuth Test</title>
+<title>ALAF Activity Hub v2.6.2 | Production</title>
 <style>
-
 :root{--navy:#173b2e;--navy2:#24533f;--teal:#6f9f69;--teal2:#e7f1e4;--ink:#20372c;--muted:#718276;--bg:#f3f6f0;--line:#e1e8dd;--white:#fff;--red:#c9564f;--amber:#c88c36;--shadow:0 12px 30px rgba(27,58,42,.08);--forest:#10291f;--leaf:#8eb77b;--earth:#b99b70}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.sidebar{background:linear-gradient(180deg,#10291f,#173b2e 58%,#1b4232);color:#fff;padding:22px 16px;display:flex;flex-direction:column;gap:24px}.brand{display:flex;align-items:center;gap:11px;padding:4px 8px}.brand-mark{width:42px;height:42px;border-radius:13px;background:var(--teal);display:grid;place-items:center;color:var(--navy);font-weight:900;font-size:20px}.brand strong{display:block;font-size:15px;letter-spacing:.4px}.brand small{color:#a8c3d1;font-size:10px;letter-spacing:1.2px}.nav-label{font-size:10px;color:#83a1b2;text-transform:uppercase;letter-spacing:1.4px;padding:0 12px;margin:4px 0}.nav{display:grid;gap:5px}.nav button{background:transparent;color:#c5d5de;text-align:left;padding:12px;border-radius:10px;display:flex;gap:12px;align-items:center;font-size:13px}.nav button:hover,.nav button.active{background:#28543f;color:#fff}.nav button.active{box-shadow:inset 3px 0 #a6ca8b}.nav .ico{width:19px;text-align:center;font-size:16px}.side-foot{margin-top:auto;border-top:1px solid #294657;padding:15px 9px;color:#a9bfcb;font-size:11px;line-height:1.6}.main{min-width:0}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:5}.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--ink)}.top-actions{display:flex;align-items:center;gap:10px}.pill{background:#e7f1e4;color:#356b43;border-radius:30px;padding:7px 11px;font-size:11px;font-weight:700}.avatar{width:34px;height:34px;border-radius:50%;background:var(--navy2);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}.content{padding:28px 30px;max-width:1500px;margin:auto}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:22px}.page-head h1{font-size:25px;margin:0 0 6px;color:var(--navy)}.page-head p{margin:0;color:var(--muted);font-size:13px}.btn{padding:10px 14px;border-radius:9px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:7px}.btn-primary{background:var(--navy);color:#fff}.btn-primary:hover{background:#28543f}.btn-teal{background:#cfe0bf;color:#23432e}.btn-light{background:#edf3f6;color:var(--ink)}.btn-danger{background:#fff0ef;color:var(--red)}.btn-sm{padding:7px 10px;font-size:11px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}.metric{display:flex;justify-content:space-between;align-items:flex-start}.metric .label{font-size:11px;color:var(--muted);font-weight:600}.metric .value{font-size:29px;font-weight:800;color:var(--navy);margin-top:9px}.metric .symbol{width:38px;height:38px;border-radius:11px;background:var(--teal2);display:grid;place-items:center;font-size:18px}.metric .note{font-size:10px;color:#8999a5;margin-top:5px}.grid-main{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px;box-shadow:var(--shadow);min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.panel h3{font-size:14px;margin:0;color:var(--navy)}.sub{font-size:11px;color:var(--muted)}.bar-chart{height:210px;display:flex;align-items:end;gap:12px;padding:12px 8px 0;border-bottom:1px solid var(--line)}.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:end}.bar{width:min(34px,70%);background:linear-gradient(180deg,#7fae70,#c4d9a8);border-radius:6px 6px 2px 2px;min-height:3px}.bar-col small{font-size:10px;color:var(--muted)}.recent-list{display:grid;gap:0}.recent-item{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid #edf1f3}.recent-item:last-child{border:0}.datebox{width:42px;height:43px;border-radius:9px;background:#edf4e9;color:#477b4b;display:grid;place-items:center;flex-shrink:0;font-size:10px;font-weight:800;text-align:center}.datebox b{font-size:16px;display:block}.recent-item strong{font-size:12px;display:block;margin:2px 0 4px}.recent-item small{font-size:10px;color:var(--muted)}.view{display:none}.view.active{display:block}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:11px;font-weight:700;color:#52697a}.field input,.field select,.field textarea,.toolbar input,.toolbar select{width:100%;border:1px solid #dce5ea;border-radius:8px;padding:10px 11px;background:#fff;color:var(--ink);font-size:12px;outline:none}.field input:focus,.field select:focus,.field textarea:focus,.toolbar input:focus{border-color:#7fae70;box-shadow:0 0 0 3px #7fae7020}.field textarea{min-height:95px;resize:vertical}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.span-2{grid-column:1/-1}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:720px}th{background:#f6f9fa;text-align:left;font-size:10px;color:#607585;text-transform:uppercase;letter-spacing:.5px;padding:12px}td{padding:12px;border-top:1px solid #edf1f3;font-size:11px}td strong{font-size:12px}.status{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:700;background:#edf3f6;color:#536a7b}.status.approved{background:#e7f7ee;color:#24834b}.status.draft{background:#fff5df;color:#a46a0a}.status.pending{background:#eaf3ff;color:#2869a9}.actions{display:flex;gap:5px}.empty{text-align:center;padding:35px;color:var(--muted);font-size:12px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}.preview{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}.preview-head{display:flex;align-items:center;gap:9px;margin-bottom:12px}.social-icon{width:31px;height:31px;border-radius:9px;background:#eaf1ff;display:grid;place-items:center;color:#2365b6;font-weight:900}.social-icon.ig{background:#f9eafa;color:#b13a89}.preview-image{width:100%;height:145px;background:linear-gradient(135deg,#d9eee9,#a9c9d1);border-radius:8px;display:grid;place-items:center;color:#51717b;font-size:12px;overflow:hidden}.preview-image img{width:100%;height:100%;object-fit:cover}.preview p{font-size:11px;line-height:1.6;color:#52697a}.schedule-row{display:grid;grid-template-columns:1fr 170px 130px auto;gap:9px;align-items:center;padding:11px 0;border-bottom:1px solid #edf1f3;font-size:11px}.schedule-row:last-child{border:0}.notice{padding:12px 14px;border-radius:9px;background:#fff7e8;border:1px solid #f2dfb7;color:#805d19;font-size:11px;line-height:1.55;margin-bottom:15px}.notice.info{background:#edf7fb;border-color:#d6eaf3;color:#315e75}.modal-backdrop{position:fixed;inset:0;background:#071a27a8;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{width:min(720px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:16px;padding:22px;box-shadow:0 25px 70px #0004}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h2{margin:0;font-size:18px;color:var(--navy)}.close{background:#eef3f5;border-radius:8px;width:32px;height:32px;font-size:18px}.toast{position:fixed;right:22px;bottom:22px;background:var(--navy);color:#fff;padding:12px 17px;border-radius:10px;box-shadow:var(--shadow);font-size:12px;z-index:50;display:none}.toast.show{display:block}.file-label{display:inline-flex}.file-label input{display:none}.footnote{font-size:10px;color:var(--muted);line-height:1.6;margin-top:14px}.photo-thumb{width:44px;height:34px;object-fit:cover;border-radius:5px}.settings-box{display:grid;grid-template-columns:1fr 1fr;gap:14px}.settings-item{padding:15px;border:1px solid var(--line);border-radius:10px}.settings-item b{font-size:12px}.settings-item p{font-size:11px;color:var(--muted);line-height:1.5}.mobile-menu{display:none}.brand-mark{background:linear-gradient(145deg,#c9dfb6,#8eb77b);color:#173b2e;box-shadow:0 7px 18px #081b1255}.sidebar{box-shadow:8px 0 28px #10291f18}.topbar{backdrop-filter:blur(14px);background:rgba(255,255,255,.92)}.card,.panel{transition:transform .18s ease,box-shadow .18s ease}.card:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(27,58,42,.12)}.page-head h1{letter-spacing:-.5px}.metric .symbol{background:linear-gradient(145deg,#edf4e8,#dcebd3);color:#477b4b}.section-kicker{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#8ba18d;font-weight:800}.centre-chip{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border-radius:30px;background:#edf4e9;color:#355d3c;font-size:11px;font-weight:800}.centre-dot{width:7px;height:7px;border-radius:50%;background:#76a66c}.centre-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.centre-card{border:1px solid var(--line);background:linear-gradient(145deg,#fff,#f7faf4);border-radius:14px;padding:16px;cursor:pointer;transition:.18s}.centre-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#b7cdaa}.centre-card b{font-size:17px;color:var(--navy)}.centre-card small{display:block;color:var(--muted);margin-top:6px;font-size:10px}.centre-card .centre-icon{width:35px;height:35px;border-radius:11px;background:#e7f1e4;color:#477b4b;display:grid;place-items:center;margin-bottom:12px;font-size:17px}.top-centre{display:flex;align-items:center;gap:8px}.top-centre select{border:1px solid #dce5d8;background:#f8fbf6;border-radius:30px;padding:8px 12px;font-size:11px;color:#35523c;max-width:160px}.user-label{font-size:11px;color:#526b59}@media(max-width:900px){.centre-cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:540px){.centre-cards{grid-template-columns:1fr 1fr}.top-centre select{max-width:118px}.user-label{display:none}}
 @media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:fixed;left:-260px;top:0;bottom:0;width:250px;z-index:15;transition:.25s}.sidebar.open{left:0}.mobile-menu{display:inline-flex}.cards{grid-template-columns:repeat(2,1fr)}.grid-main,.two-col{grid-template-columns:1fr}.content{padding:22px 16px}.topbar{padding:0 16px}.settings-box{grid-template-columns:1fr}}
@@ -102,15 +101,11 @@ body.authenticated .app{display:grid}
 @media(max-width:850px){.login-shell{grid-template-columns:1fr}.login-visual{min-height:290px;padding:25px}.login-message{margin:35px 0 20px}.login-message h1{font-size:37px}.login-footer{display:none}.login-panel-wrap{padding:22px}.login-visual:before,.login-visual:after{width:300px;height:300px}}
 @media(max-width:480px){.login-panel{padding:22px;border-radius:17px}.login-role-grid{gap:7px}.login-role{padding:10px}.top-user .user-name{display:none}}
 
-
-.standalone-note{margin-top:15px;padding:11px 12px;background:#f4f7f1;border:1px solid #e0e9da;border-radius:9px;color:#637363;font-size:10px;line-height:1.6;text-align:left}
-.standalone-result{margin:12px 0;padding:13px;border:1px solid #cfe2c8;background:#f1f8ed;border-radius:10px;color:#244b31;font-size:11px;line-height:1.7;text-align:left;overflow-wrap:anywhere}
-.standalone-result b{font-size:12px}
-.standalone-result .warn{color:#8b5c16}
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
+
 <section class="login-shell" id="loginScreen">
  <div class="login-visual">
   <div class="login-brand"><div class="login-brand-mark">✿</div><div><b>ALAF ACTIVITY HUB</b><small>ALAF (PUSAT PENGURUSAN MAKMAL ALAMI DAN FIZIKAL UKM)</small></div></div>
@@ -129,54 +124,599 @@ body.authenticated .app{display:grid}
    <p class="login-sub">Gunakan akaun Google yang telah didaftarkan dan diaktifkan oleh Admin ALAF.</p>
    <div id="googleSignInButton" style="min-height:46px;display:flex;align-items:center;justify-content:center;margin:20px 0 14px"></div>
    <div class="login-error" id="loginError"></div>
-   <div id="testResult" class="standalone-result" hidden></div>
-   <div class="standalone-note"><b>Prototaip HTML Standalone</b><br>Ujian ini hanya mengesahkan sama ada Google Identity Services boleh memulangkan credential dalam persekitaran browser semasa. Ia belum menyemak akaun dalam USERS atau memberikan akses kepada Google Sheets/Drive.</div>
    <p class="login-note">Akses diberikan berdasarkan rekod pengguna dalam pangkalan data ALAF Activity Hub. Akaun luar UKM juga dibenarkan jika didaftarkan oleh Admin.</p>
    <p class="login-note" style="margin-top:8px">Jika butang Google tidak dipaparkan, semak konfigurasi Google OAuth Client ID dan deployment aplikasi.</p>
   </div>
  </div>
 </section>
+
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">✿</div><div><strong>ALAF ACTIVITY HUB</strong><small>PENGURUSAN AKTIVITI</small></div></div>
+  <div><div class="nav-label">Menu utama</div><nav class="nav">
+    <button class="active" data-view="dashboard"><span class="ico">▦</span>Dashboard</button>
+    <button data-view="activities"><span class="ico">▤</span>Rekod Aktiviti</button>
+    <button data-view="calendar"><span class="ico">▦</span>Kalendar Aktiviti</button>
+    <button data-view="social"><span class="ico">◎</span>Media Sosial</button>
+    <button data-view="reports"><span class="ico">▧</span>Laporan & Eksport</button>
+    <button data-view="centres"><span class="ico">⌂</span>Pengurusan Pusat</button>
+    <button data-view="users" id="usersNav"><span class="ico">♙</span>Pengurusan Pengguna</button>
+  </nav></div>
+  <div><div class="nav-label">Sistem</div><nav class="nav">
+    <button data-view="googleSync"><span class="ico">☁</span>Pangkalan Data Google</button>
+    <button data-view="backup"><span class="ico">⇅</span>Backup & Import</button>
+    <button data-view="settings"><span class="ico">⚙</span>Tetapan</button>
+  </nav></div>
+  <div class="side-foot">ALAF (Pusat Pengurusan Makmal Alami dan Fizikal UKM)<br><b>ALAF-UKM</b><br>Versi 2.6.2 · Production</div>
+</aside>
+<main class="main">
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn btn-light mobile-menu" id="menuBtn">☰</button><div class="crumb">ALAF-UKM / <b id="crumb">Dashboard</b></div></div><div class="top-actions"><div class="top-centre"><span class="user-label">Pusat paparan</span><select id="activeCentreSelect" aria-label="Pilih pusat paparan"><option value="ALL">Semua pusat</option><option value="PPTC">PPTC – Pusat Penyelidikan Tasik Chini</option><option value="PPBF">PPBF – Pusat Penyelidikan Bukit Fraser</option><option value="PPL">PPL – Pusat Penyelidikan Langkawi</option><option value="EKOMAR">EKOMAR – Pusat Penyelidikan Ekosistem Marin</option></select></div><span class="pill" id="syncModePill">● Belum sync</span><div class="top-user"><span class="user-name" id="sessionUserLabel">Admin</span><div class="avatar" id="userAvatar">AD</div></div><button class="logout-btn" onclick="logoutUser()">Keluar</button></div></header>
+<div class="content">
+<section class="view active" id="view-dashboard">
+ <div class="page-head"><div><h1>Dashboard</h1><p>Ringkasan pengurusan aktiviti Makmal Alami & Fizikal ALAF-UKM.</p></div><button class="btn btn-primary" onclick="openActivity()">＋ Daftar Aktiviti</button></div>
+ <div class="cards">
+  <div class="card metric"><div><div class="label">JUMLAH AKTIVITI</div><div class="value" id="mTotal">0</div><div class="note">Semua rekod aktiviti</div></div><div class="symbol">▤</div></div>
+  <div class="card metric"><div><div class="label">AKTIVITI BULAN INI</div><div class="value" id="mMonth">0</div><div class="note">Mengikut tarikh aktiviti</div></div><div class="symbol">▦</div></div>
+  <div class="card metric"><div><div class="label">JUMLAH PESERTA</div><div class="value" id="mParticipants">0</div><div class="note">Jumlah peserta direkodkan</div></div><div class="symbol">♧</div></div>
+  <div class="card metric"><div><div class="label">DRAF / MENUNGGU</div><div class="value" id="mPending">0</div><div class="note">Laporan belum diluluskan</div></div><div class="symbol">◷</div></div>
+ </div>
+ <div class="grid-main">
+  <div class="panel"><div class="panel-head"><h3>Aktiviti mengikut bulan</h3><span class="sub">Tahun semasa</span></div><div class="bar-chart" id="monthChart"></div></div>
+  <div class="panel"><div class="panel-head"><h3>Aktiviti terkini</h3><button class="btn btn-light btn-sm" onclick="showView('activities')">Lihat semua</button></div><div class="recent-list" id="recentList"><div class="empty">Belum ada rekod aktiviti.</div></div></div>
+ </div>
+ <div class="panel" style="margin-top:16px"><div class="panel-head"><h3>Ringkasan mengikut pusat</h3><span class="sub">Bilangan aktiviti</span></div><div id="centreSummary" class="sub">Belum ada data.</div></div>
+</section>
+
+<section class="view" id="view-activities">
+ <div class="page-head"><div><h1>Rekod Aktiviti</h1><p>Daftar, cari, kemas kini dan urus rekod aktiviti.</p></div><button class="btn btn-primary" onclick="openActivity()">＋ Daftar Aktiviti</button></div>
+ <div class="toolbar"><input id="searchActivity" placeholder="Cari nama aktiviti, lokasi atau pegawai..." style="flex:1;min-width:200px"><select id="filterCentre" style="width:190px"><option value="">Semua pusat</option><option value="PPTC">PPTC – Pusat Penyelidikan Tasik Chini</option><option value="PPBF">PPBF – Pusat Penyelidikan Bukit Fraser</option><option value="PPL">PPL – Pusat Penyelidikan Langkawi</option><option value="EKOMAR">EKOMAR – Pusat Penyelidikan Ekosistem Marin</option></select><select id="filterStatus" style="width:160px"><option value="">Semua status</option><option>Draf</option><option>Dihantar</option><option>Disemak</option><option>Diluluskan</option></select></div>
+ <div class="panel"><div class="table-wrap"><table><thead><tr><th>Tarikh</th><th>Nama aktiviti</th><th>Pusat / Lokasi</th><th>Peserta</th><th>Status</th><th>Tindakan</th></tr></thead><tbody id="activityRows"></tbody></table></div><div class="footnote">Rekod dipautkan kepada pusat yang dipilih. Rekod disimpan dalam Google Sheets selepas butang Sync sekarang digunakan.</div></div>
+</section>
+
+<section class="view" id="view-calendar">
+ <div class="page-head"><div><h1>Kalendar Aktiviti</h1><p>Senarai aktiviti mengikut bulan dan tarikh.</p></div><button class="btn btn-primary" onclick="openActivity()">＋ Daftar Aktiviti</button></div>
+ <div class="panel"><div class="panel-head"><h3 id="calendarTitle">Aktiviti</h3><div style="display:flex;gap:6px"><button class="btn btn-light btn-sm" onclick="changeMonth(-1)">‹</button><button class="btn btn-light btn-sm" onclick="changeMonth(1)">›</button></div></div><div id="calendarList"></div></div>
+</section>
+
+<section class="view" id="view-social">
+ <div class="page-head"><div><h1>Pengurusan Media Sosial</h1><p>Sediakan kandungan, hantar untuk semakan Admin dan urus kelulusan sebelum penerbitan.</p></div></div>
+ <div class="notice"><b>Nota integrasi:</b> Semua posting yang dihantar perlu melalui semakan dan kelulusan Admin. Admin boleh menyunting kapsyen, platform dan tarikh cadangan. Kelulusan belum menerbitkan kandungan; penerbitan sebenar memerlukan Meta Graph API dan backend yang selamat. Fail HTML ini tidak menyimpan token akses Meta.</div>
+ <div class="approval-board">
+  <div class="approval-board-head"><h3>Panel semakan Admin</h3><span class="approval-counter" id="pendingApprovalCount">0 menunggu kelulusan</span></div>
+  <div id="approvalQueue"><div class="empty">Tiada posting untuk disemak.</div></div>
+ </div>
+ <div class="two-col">
+  <div class="panel"><div class="panel-head"><h3>Bina kandungan posting</h3><span class="sub">Draf media sosial</span></div>
+   <div class="field"><label>Pusat aktif</label><div class="centre-chip"><i class="centre-dot"></i><span id="socialCentreLabel">Pilih pusat paparan di bahagian atas</span></div></div>
+   <div class="field"><label>Pilih aktiviti</label><select id="socialActivity"><option value="">Pilih rekod aktiviti</option></select></div>
+   <div class="field"><label>Platform</label><select id="socialPlatform"><option value="Facebook + Instagram">Facebook + Instagram</option><option value="Facebook">Facebook sahaja</option><option value="Instagram">Instagram sahaja</option></select></div>
+   <div class="field"><label>Kapsyen posting</label><textarea id="socialCaption" placeholder="Kapsyen akan dijana daripada maklumat aktiviti atau boleh disunting..."></textarea></div>
+   <div class="field"><label>Tarikh dan masa penerbitan</label><input type="datetime-local" id="socialDate"></div>
+   <button class="btn btn-teal" onclick="generateCaption()">✦ Jana kapsyen</button> <button class="btn btn-primary" onclick="savePost()">Simpan jadual / draf</button>
+  </div>
+  <div class="panel"><div class="panel-head"><h3>Pratonton kandungan</h3><span class="sub">Preview</span></div>
+   <div class="preview"><div class="preview-head"><div class="social-icon">f</div><div><b style="font-size:11px">ALAF-UKM</b><div class="sub">Facebook Page</div></div></div><div class="preview-image" id="socialImage">Pratonton gambar aktiviti</div><p id="fbPreview">Kapsyen posting akan dipaparkan di sini.</p></div>
+   <div class="preview" style="margin-top:12px"><div class="preview-head"><div class="social-icon ig">◎</div><div><b style="font-size:11px">alafukm</b><div class="sub">Instagram</div></div></div><div class="preview-image" id="igImage">Pratonton gambar aktiviti</div><p id="igPreview">Kapsyen posting akan dipaparkan di sini.</p></div>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:16px"><div class="panel-head"><h3>Senarai draf dan jadual posting</h3><span class="sub" id="postCount">0 rekod</span></div><div id="postList" class="empty">Belum ada jadual posting.</div></div>
+</section>
+
+<section class="view" id="view-reports">
+ <div class="page-head"><div><h1>Laporan & Eksport</h1><p>Jana ringkasan aktiviti dan keluarkan data untuk kegunaan pengurusan.</p></div><button class="btn btn-light" onclick="window.print()">▧ Cetak laporan</button></div>
+ <div class="cards">
+  <div class="card"><div class="label">JUMLAH REKOD</div><div class="value" id="rTotal">0</div></div>
+  <div class="card"><div class="label">PESERTA</div><div class="value" id="rParticipants">0</div></div>
+  <div class="card"><div class="label">DILULUSKAN</div><div class="value" id="rApproved">0</div></div>
+  <div class="card"><div class="label">PUSAT TERLIBAT</div><div class="value" id="rCentres">0</div></div>
+ </div>
+ <div class="panel"><div class="panel-head"><h3>Senarai laporan aktiviti</h3><div class="actions"><button class="btn btn-teal btn-sm" onclick="exportCSV()">↓ Eksport CSV / Excel</button><button class="btn btn-light btn-sm" onclick="window.print()">Cetak</button></div></div><div class="table-wrap"><table><thead><tr><th>Tarikh</th><th>Aktiviti</th><th>Pusat</th><th>Kategori</th><th>Peserta</th><th>Status</th></tr></thead><tbody id="reportRows"></tbody></table></div></div>
+</section>
+
+
+<section class="view" id="view-centres">
+ <div class="page-head"><div><div class="section-kicker">Struktur organisasi</div><h1>Pengurusan Pusat</h1><p>Paparan aktiviti dan statistik mengikut empat pusat ALAF-UKM.</p></div></div>
+ <div class="notice info">Admin boleh memantau semua pusat. Pengguna biasa hendaklah ditetapkan kepada satu pusat melalui senarai pengguna dalam pangkalan data Google Sheets.</div>
+ <div class="centre-cards">
+  <div class="centre-card" onclick="selectCentre('PPTC')"><div class="centre-icon">🌿</div><b>PPTC</b><small>Pusat Penyelidikan Tasik Chini</small><div class="sub" id="countPPTC">0 aktiviti</div></div>
+  <div class="centre-card" onclick="selectCentre('PPBF')"><div class="centre-icon">🌳</div><b>PPBF</b><small>Pusat Penyelidikan Bukit Fraser</small><div class="sub" id="countPPBF">0 aktiviti</div></div>
+  <div class="centre-card" onclick="selectCentre('PPL')"><div class="centre-icon">🏞️</div><b>PPL</b><small>Pusat Penyelidikan</small><div class="sub" id="countPPL">0 aktiviti</div></div>
+  <div class="centre-card" onclick="selectCentre('EKOMAR')"><div class="centre-icon">🌊</div><b>EKOMAR</b><small>Pusat Penyelidikan Ekosistem Marin</small><div class="sub" id="countEKOMAR">0 aktiviti</div></div>
+ </div>
+ <div class="panel" style="margin-top:16px"><div class="panel-head"><h3>Ringkasan pusat</h3><span class="sub">Jumlah aktiviti dan peserta</span></div><div class="table-wrap"><table><thead><tr><th>Pusat</th><th>Jumlah aktiviti</th><th>Peserta</th><th>Posting</th></tr></thead><tbody id="centreRows"></tbody></table></div></div>
+</section>
+
+
+<section class="view" id="view-users">
+ <div class="page-head"><div><div class="section-kicker">Pentadbiran akses</div><h1>Pengurusan Pengguna</h1><p>Daftar akaun Google, tetapkan peranan dan kawal akses pengguna ALAF Activity Hub.</p></div></div>
+ <div class="notice info">Hanya Admin aktif boleh mengurus pengguna. Akaun User mesti ditetapkan kepada satu pusat sahaja. Akaun Admin mempunyai akses kepada keempat-empat pusat.</div>
+ <div class="panel" style="margin-bottom:16px">
+  <div class="panel-head"><h3 id="userFormTitle">Daftar pengguna baharu</h3><span class="sub">Pendaftaran manual oleh Admin</span></div>
+  <form id="userForm" onsubmit="saveUserForm(event)">
+   <div class="form-grid">
+    <div class="field"><label for="userEmail">E-mel Google Account</label><input id="userEmail" type="email" placeholder="nama@ukm.edu.my" required></div>
+    <div class="field"><label for="userDisplayName">Nama pengguna</label><input id="userDisplayName" placeholder="Nama penuh" required></div>
+    <div class="field"><label for="userRole">Peranan</label><select id="userRole"><option value="USER">User</option><option value="ADMIN">Admin</option></select></div>
+    <div class="field"><label for="userCentre">Pusat akses</label><select id="userCentre"><option value="PPTC">PPTC – Pusat Penyelidikan Tasik Chini</option><option value="PPBF">PPBF – Pusat Penyelidikan Bukit Fraser</option><option value="PPL">PPL – Pusat Penyelidikan Langkawi</option><option value="EKOMAR">EKOMAR – Pusat Penyelidikan Ekosistem Marin</option></select></div>
+   </div>
+   <label style="display:flex;align-items:center;gap:8px;margin:12px 0"><input type="checkbox" id="userActive" checked> Akaun aktif</label>
+   <div class="actions"><button class="btn btn-primary" type="submit" id="userSaveBtn">Simpan pengguna</button><button class="btn btn-light" type="button" onclick="resetUserForm()">Kosongkan</button></div>
+   <p class="footnote">Admin akan mendapat akses kepada semua pusat secara automatik. Untuk akaun luar UKM, gunakan alamat Google Account yang betul-betul boleh digunakan oleh pemiliknya.</p>
+  </form>
+ </div>
+ <div class="panel">
+  <div class="panel-head"><h3>Senarai pengguna berdaftar</h3><button class="btn btn-light btn-sm" onclick="loadUsers()">↻ Muat semula</button></div>
+  <div class="table-wrap"><table><thead><tr><th>Nama</th><th>E-mel</th><th>Peranan</th><th>Pusat</th><th>Status</th><th>Tindakan</th></tr></thead><tbody id="userRows"><tr><td colspan="6" class="empty">Memuatkan senarai pengguna...</td></tr></tbody></table></div>
+ </div>
+</section>
+
+<section class="view" id="view-googleSync">
+ <div class="page-head"><div><h1>Google Shared Drive</h1><p>Sambungan Google Sheets dan storan fail Shared Drive ALAF-UKM.</p></div><button class="btn btn-primary" onclick="syncGoogleNow()">⇅ Sync sekarang</button></div>
+ <div class="notice info"><b>Keselamatan:</b> Sesi Google disahkan pada backend. Token tidak disimpan dalam localStorage. Setiap operasi data dan pengurusan pengguna disemak semula mengikut peranan serta pusat yang dibenarkan. Tetapan deployment dikawal oleh pemilik projek Apps Script.</div>
+ <div class="panel" style="margin-bottom:15px"><div class="panel-head"><h3>Status sambungan selamat</h3><span class="status draft" id="googleStatus">Belum log masuk</span></div><p class="sub">Aplikasi menggunakan Google Apps Script sebagai backend dan Google Sheets sebagai pangkalan data. URL API dan Spreadsheet ID tidak perlu dimasukkan pada setiap komputer.</p><button class="btn btn-primary" onclick="syncGoogleNow()">⇅ Sync sekarang</button></div>
+ <div class="settings-box">
+  <div class="panel"><h3>Status data setempat</h3><p class="sub">Rekod yang berada dalam browser komputer ini.</p><div class="value" id="localCount">0</div></div>
+  <div class="panel"><h3>Status penyimpanan Google</h3><p class="sub">Status penyegerakan terakhir.</p><div class="value" style="font-size:17px" id="lastSync">Belum disegerakkan</div></div>
+ </div>
+ <div class="panel" style="margin-top:15px"><h3>Prosedur penyegerakan</h3><ol style="font-size:12px;line-height:1.9;color:#52697a"><li>Masukkan URL Web App dan Spreadsheet ID.</li><li>Simpan konfigurasi pada komputer ini.</li><li>Tekan <b>Uji sambungan</b> untuk mengesahkan API.</li><li>Tekan <b>Sync sekarang</b> untuk menghantar rekod tempatan dan mengambil rekod terkini daripada Google Sheets.</li><li>Setiap pegawai perlu membuat konfigurasi URL yang sama pada komputer masing-masing.</li></ol><p class="footnote">Nota: Penyegerakan ini dijalankan apabila pengguna menekan Sync sekarang. Ia bukan live sync. Pastikan semua pegawai menyegerakkan data selepas membuat perubahan. Pemadaman rekod pada versi ini adalah setempat; urus pemadaman rekod pusat melalui Google Sheets/pentadbir sehingga modul tombstone dipasang.</p></div>
+</section>
+
+<section class="view" id="view-backup">
+ <div class="page-head"><div><h1>Backup & Import Data</h1><p>Pindahkan data antara komputer tanpa memerlukan server.</p></div></div>
+ <div class="notice info"><b>Kaedah multi-user:</b> Setiap pegawai boleh menggunakan fail HTML ini pada komputer masing-masing. Untuk berkongsi rekod, seorang pegawai eksport fail backup JSON dan pegawai lain import fail tersebut. Data tidak disegerakkan secara langsung antara komputer.</div>
+ <div class="settings-box">
+  <div class="panel"><h3>Backup penuh (JSON)</h3><p class="sub">Termasuk rekod aktiviti, data posting dan gambar yang disimpan dalam browser.</p><button class="btn btn-primary" onclick="backupJSON()">↓ Muat turun backup JSON</button></div>
+  <div class="panel"><h3>Eksport data (CSV)</h3><p class="sub">Boleh dibuka menggunakan Microsoft Excel atau aplikasi spreadsheet.</p><button class="btn btn-teal" onclick="exportCSV()">↓ Eksport aktiviti CSV</button></div>
+  <div class="panel"><h3>Import backup JSON</h3><p class="sub">Pilih fail backup daripada komputer lain. Pilih gabung atau gantikan data semasa.</p><label class="file-label btn btn-light">↑ Pilih fail JSON<input type="file" id="importFile" accept=".json,application/json"></label><div class="field" style="margin-top:12px"><select id="importMode"><option value="merge">Gabung data (elak ID pendua)</option><option value="replace">Gantikan semua data semasa</option></select></div><button class="btn btn-primary" onclick="importJSON()">Import data</button></div>
+  <div class="panel"><h3>Pengurusan data setempat</h3><p class="sub">Data disimpan dalam storan browser peranti ini. Pastikan backup dibuat secara berkala.</p><button class="btn btn-danger" onclick="clearData()">Padam semua data setempat</button></div>
+ </div>
+ <p class="footnote">Nota: Eksport CSV mengandungi medan teks laporan. Gambar dan kandungan posting disertakan dalam backup JSON, bukan CSV.</p>
+</section>
+
+<section class="view" id="view-settings">
+ <div class="page-head"><div><h1>Tetapan Sistem</h1><p>Maklumat organisasi dan profil pengguna.</p></div></div>
+ <div class="panel" style="max-width:720px"><div class="form-grid">
+  <div class="field span-2"><label>Nama sistem</label><input value="ALAF Activity Hub" id="setSystem"></div>
+  <div class="field span-2"><label>Organisasi</label><input value="ALAF (Pusat Pengurusan Makmal Alami dan Fizikal UKM), UKM" id="setOrg"></div>
+  <div class="field"><label>Nama pengguna / pegawai</label><input id="setUser" placeholder="Nama pegawai"></div>
+  <div class="field"><label>Inisial avatar</label><input id="setInitial" maxlength="3" placeholder="AD"></div>
+ </div><button class="btn btn-primary" onclick="saveSettings()">Simpan tetapan</button></div>
+ <div class="panel" style="max-width:720px;margin-top:15px"><h3>Maklumat aplikasi</h3><p class="sub">ALAF Activity Hub · Versi 2.6.2 · Production · Data setempat menggunakan IndexedDB.</p><p class="sub">Aplikasi menyimpan cache setempat melalui IndexedDB dan boleh disegerakkan ke Google Sheets apabila sambungan dikonfigurasikan. Kawalan akaun dan kebenaran pusat perlu ditetapkan pada backend Apps Script.</p></div>
+</section>
+</div>
+</main>
+</div>
+
+<div class="modal-backdrop" id="activityModal"><div class="modal">
+ <div class="modal-head"><h2 id="modalTitle">Daftar aktiviti baharu</h2><button class="close" onclick="closeActivity()">×</button></div>
+ <form id="activityForm">
+  <input type="hidden" id="activityId">
+  <div class="form-grid">
+   <div class="field span-2"><label>Nama program / aktiviti *</label><input id="aTitle" required placeholder="Nama aktiviti"></div>
+   <div class="field"><label>Tarikh aktiviti *</label><input id="aDate" type="date" required></div>
+   <div class="field"><label>Pusat / makmal *</label><select id="aCentre" required><option value="">Pilih pusat</option><option value="PPTC">PPTC – Pusat Penyelidikan Tasik Chini</option><option value="PPBF">PPBF – Pusat Penyelidikan Bukit Fraser</option><option value="PPL">PPL – Pusat Penyelidikan Langkawi</option><option value="EKOMAR">EKOMAR – Pusat Penyelidikan Ekosistem Marin</option></select></div>
+   <div class="field"><label>Lokasi</label><input id="aLocation" placeholder="Lokasi aktiviti"></div>
+   <div class="field"><label>Kategori</label><select id="aCategory"><option>Pendidikan dan Edu-Pelancongan</option><option>Penyelidikan</option><option>Latihan dan Kursus</option><option>Lawatan dan Jaringan Kerjasama</option><option>Program Komuniti</option><option>Aktiviti Korporat</option><option>Lain-lain</option></select></div>
+   <div class="field"><label>Jumlah peserta</label><input id="aParticipants" type="number" min="0" value="0"></div>
+   <div class="field"><label>Pegawai bertanggungjawab</label><input id="aOfficer" placeholder="Nama pegawai"></div>
+   <div class="field span-2"><label>Penganjur / agensi terlibat</label><input id="aOrganizer" placeholder="Nama sekolah, universiti, agensi..."></div>
+   <div class="field span-2"><label>Objektif dan ringkasan aktiviti</label><textarea id="aDescription" placeholder="Masukkan objektif, pengisian dan hasil aktiviti..."></textarea></div>
+   <div class="field span-2"><label>Gambar aktiviti (pilihan — boleh pilih banyak)</label><input id="aPhoto" type="file" accept="image/*" multiple><small class="sub" id="photoHint">Maksimum 10 gambar, 5MB setiap satu. Had jumlah muat naik 20MB bagi satu aktiviti.</small><div id="photoGallery"></div><small class="photo-folder-note" id="photoFolderName"></small></div>
+   <div class="posting-setup">
+    <div class="posting-setup-head"><div><h3>Persediaan posting media sosial</h3><p>Pilih platform untuk aktiviti ini dan semak contoh paparan sebelum menyimpan rekod.</p></div><span class="posting-badge">PRATONTON LANGSUNG</span></div>
+    <div class="field"><label>Saluran penerbitan</label><select id="aPostPlatform"><option value="none">Tidak perlu posting</option><option value="Facebook">Facebook sahaja</option><option value="Instagram">Instagram sahaja</option><option value="Facebook + Instagram">Facebook dan Instagram</option></select></div>
+    <div class="field" id="aPostCaptionWrap" style="display:none"><label>Kapsyen posting (boleh disunting)</label><textarea id="aPostCaption" placeholder="Kapsyen akan dijana berdasarkan maklumat aktiviti..." style="min-height:110px"></textarea><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><small class="sub">Kapsyen yang sama digunakan untuk platform yang dipilih.</small><button type="button" class="btn btn-light btn-sm" onclick="regenerateActivityCaption()">✦ Jana semula kapsyen</button></div></div>
+    <div class="posting-preview-grid" id="aPostPreviewGrid" style="display:none">
+     <div class="posting-preview-card" id="aFbCard"><div class="preview-top"><div class="preview-avatar">f</div><div><b>ALAF-UKM</b><div class="preview-handle">Facebook Page · Contoh paparan</div></div><span class="preview-label">Facebook</span></div><div class="preview-image" id="aFbImage">Gambar aktiviti akan dipaparkan di sini</div><p class="preview-copy" id="aFbPreview">Pratonton kapsyen Facebook.</p></div>
+     <div class="posting-preview-card ig-card" id="aIgCard"><div class="preview-top"><div class="preview-avatar">◎</div><div><b>alafukm</b><div class="preview-handle">Instagram · Contoh paparan</div></div><span class="preview-label">Instagram</span></div><div class="preview-image" id="aIgImage">Gambar aktiviti akan dipaparkan di sini</div><p class="preview-copy" id="aIgPreview">Pratonton kapsyen Instagram.</p></div>
+    </div>
+    <div class="posting-preview-note">Nota: Ini ialah simulasi pratonton kandungan, bukan paparan rasmi aplikasi Meta. Posting akan disimpan sebagai draf dan boleh dijadualkan kemudian melalui menu Media Sosial.</div>
+   </div>
+   <div class="field"><label>Status laporan</label><select id="aStatus"><option>Draf</option><option>Dihantar</option><option>Disemak</option><option>Diluluskan</option></select></div>
+  </div>
+  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px"><button type="button" class="btn btn-light" onclick="closeActivity()">Batal</button><button type="submit" class="btn btn-primary">Simpan rekod</button></div>
+ </form>
+</div></div>
+
+<div class="modal-backdrop" id="postReviewModal"><div class="modal review-modal">
+ <div class="modal-head"><h2>Semakan dan kelulusan posting</h2><button class="close" onclick="closePostReview()">×</button></div>
+ <form id="postReviewForm">
+  <input type="hidden" id="reviewPostId">
+  <div class="review-hint">Admin boleh menyemak dan menyunting platform, kapsyen serta tarikh penerbitan sebelum memberi kelulusan. Kelulusan tidak menerbitkan posting secara automatik.</div>
+  <div class="form-grid">
+   <div class="field"><label>Pusat</label><input id="reviewCentre" readonly></div>
+   <div class="field"><label>Aktiviti</label><input id="reviewActivity" readonly></div>
+   <div class="field"><label>Platform penerbitan</label><select id="reviewPlatform"><option value="Facebook">Facebook sahaja</option><option value="Instagram">Instagram sahaja</option><option value="Facebook + Instagram">Facebook dan Instagram</option></select></div>
+   <div class="field"><label>Tarikh dan masa cadangan</label><input type="datetime-local" id="reviewSchedule"></div>
+   <div class="field span-2"><label>Kapsyen akhir (Admin boleh edit)</label><textarea id="reviewCaption" style="min-height:170px" required></textarea></div>
+  </div>
+  <div class="modal-foot"><button type="button" class="btn btn-light" onclick="closePostReview()">Batal</button><button type="submit" class="btn btn-primary">Simpan suntingan</button><button type="button" class="btn btn-teal" onclick="approveReviewedPost()">Simpan & luluskan</button></div>
+ </form>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
 <script>
-// OAuth Client ID yang sama seperti versi produksi. Tiada perubahan pada projek Apps Script.
+const DB_NAME='ALAFActivityHubDB', DB_VERSION=1;
+let db, activities=[], posts=[], selectedPhoto=null, selectedPhotos=[], calendarDate=new Date();
+const CENTRES=['PPTC','PPBF','PPL','EKOMAR'];
+let activeCentre='ALL';
+let sessionRole=null,sessionEmail='',sessionCentre='';
+const $=id=>document.getElementById(id);
+
 const GOOGLE_CLIENT_ID = '985999236526-ibpumdf7vjr20asle4lqd02ruspsjbgi.apps.googleusercontent.com';
-const $ = id => document.getElementById(id);
-function showLoginError(message){ $('loginError').textContent=message; $('loginError').classList.add('show'); }
-function decodeJwtPayload(token){
-  try {
-    const part=token.split('.')[1];
-    const base64=part.replace(/-/g,'+').replace(/_/g,'/');
-    const padded=base64+'='.repeat((4-base64.length%4)%4);
-    const bytes=Uint8Array.from(atob(padded),c=>c.charCodeAt(0));
-    return JSON.parse(new TextDecoder().decode(bytes));
-  } catch(e){ throw new Error('Credential diterima tetapi kandungan token tidak dapat dibaca.'); }
+const GAS_BRIDGE_URL = 'https://script.google.com/macros/s/AKfycbwu75TL5TTBf-3KHzeKeXqvqnx0LUmrxnz-QeSWAa20F3UWeqVeBOnAxoepbiRfxZa9pg/exec?mode=bridge';
+let idToken = '';
+let currentUser = null;
+let usersCache = [];
+let editingUserEmail = '';
+
+function showLoginError(message){$('loginError').textContent=message;$('loginError').classList.add('show')}
+// GitHub Pages -> Apps Script iframe bridge. Backend kekal projek produksi yang sama.
+const bridgeFrame = document.createElement('iframe');
+bridgeFrame.src = GAS_BRIDGE_URL;
+bridgeFrame.title = 'ALAF backend bridge';
+bridgeFrame.setAttribute('aria-hidden','true');
+bridgeFrame.style.cssText = 'position:absolute;width:1px;height:1px;border:0;left:-9999px;';
+document.body.appendChild(bridgeFrame);
+let bridgeReady = false;
+const bridgeQueue = new Map();
+let bridgeSeq = 0;
+window.addEventListener('message', event => {
+ if(event.origin !== 'https://script.google.com' && !/^https:\/\/[^/]+\.script\.googleusercontent\.com$/.test(event.origin)) return;
+ const msg = event.data || {};
+ if(msg.type === 'ALAF_BRIDGE_READY') { bridgeReady = true; return; }
+ if(msg.type === 'ALAF_RPC_RESULT' && bridgeQueue.has(msg.requestId)) {
+  const pending = bridgeQueue.get(msg.requestId); bridgeQueue.delete(msg.requestId);
+  if(msg.ok) pending.resolve(msg.result); else pending.reject(new Error(msg.error || 'Ralat backend.'));
+ }
+});
+function gasCall(method,...args){
+ return new Promise((resolve,reject)=>{
+  if(!bridgeReady) { reject(new Error('Sambungan backend belum bersedia. Muat semula halaman dan cuba lagi.')); return; }
+  const requestId = 'r' + (++bridgeSeq) + '_' + Date.now();
+  bridgeQueue.set(requestId,{resolve,reject});
+  bridgeFrame.contentWindow.postMessage({type:'ALAF_RPC',requestId,method,args},'*');
+  setTimeout(()=>{ if(bridgeQueue.has(requestId)){bridgeQueue.delete(requestId);reject(new Error('Backend tidak memberi respons. Semak deployment Apps Script dan cuba lagi.'));}},45000);
+ });
 }
 function initialiseGoogleSignIn(){
-  if(!window.google || !google.accounts || !google.accounts.id){ setTimeout(initialiseGoogleSignIn,300); return; }
-  google.accounts.id.initialize({
-    client_id: GOOGLE_CLIENT_ID,
-    callback: handleGoogleCredential,
-    auto_select: false,
-    cancel_on_tap_outside: true
-  });
-  google.accounts.id.renderButton($('googleSignInButton'),{
-    theme:'outline',size:'large',shape:'rectangular',text:'signin_with',logo_alignment:'left',width:320
-  });
+ if(!GOOGLE_CLIENT_ID){showLoginError('Google OAuth Client ID belum dikonfigurasikan oleh pentadbir sistem.');return}
+ if(!window.google||!google.accounts||!google.accounts.id){setTimeout(initialiseGoogleSignIn,350);return}
+ google.accounts.id.initialize({
+  client_id:GOOGLE_CLIENT_ID,
+  callback:handleGoogleCredential,
+  auto_select:false,
+  cancel_on_tap_outside:true
+ });
+ google.accounts.id.renderButton($('googleSignInButton'),{
+  theme:'outline',size:'large',shape:'rectangular',text:'signin_with',logo_alignment:'left',width:320
+ });
 }
-function handleGoogleCredential(response){
-  $('loginError').classList.remove('show');
-  if(!response || !response.credential){ showLoginError('Google tidak memulangkan credential.'); return; }
-  try {
-    const claims=decodeJwtPayload(response.credential);
-    const email=String(claims.email||'Tidak dinyatakan');
-    const name=String(claims.name||'Pengguna Google');
-    const verified=String(claims.email_verified)==='true';
-    $('testResult').hidden=false;
-    $('testResult').innerHTML='<b>Credential Google berjaya diterima oleh browser.</b><br>Nama: '+escapeHtml(name)+'<br>E-mel: '+escapeHtml(email)+'<br>E-mel disahkan (claim): '+(verified?'Ya':'Tidak')+'<br>Origin browser: '+escapeHtml(location.origin||'(origin kosong / file://)')+'<br><br><span class="warn"><b>Perhatian:</b> Ini bukan pengesahan backend. Peranan Admin/User, status akaun dan kebenaran akses BELUM disahkan. Jangan gunakan prototaip ini untuk operasi sebenar.</span>';
-  } catch(e){ showLoginError(e.message||'Ujian gagal.'); }
+async function handleGoogleCredential(response){
+ if(!response||!response.credential){showLoginError('Google tidak memulangkan token pengesahan. Sila cuba lagi.');return}
+ $('loginError').classList.remove('show');
+ $('googleSignInButton').style.opacity='.55';
+ try{
+  const result=await gasCall('verifyGoogleIdentity',response.credential);
+  if(!result||!result.ok||!result.user)throw new Error(result&&result.error?result.error:'Akses tidak dibenarkan.');
+  idToken=response.credential;
+  currentUser=result.user;
+  sessionRole=String(currentUser.role).toLowerCase();
+  sessionEmail=currentUser.email;
+  sessionCentre=sessionRole==='admin'?'ALL':(currentUser.centreIds||[])[0];
+  activeCentre=sessionCentre;
+  $('activeCentreSelect').value=activeCentre;
+  $('activeCentreSelect').disabled=sessionRole!=='admin';
+  $('activeCentreSelect').style.display=sessionRole==='admin'?'':'none';
+  $('sessionUserLabel').textContent=currentUser.displayName||currentUser.email;
+  $('userAvatar').textContent=(currentUser.displayName||currentUser.email).slice(0,2).toUpperCase();
+  document.querySelectorAll('[data-view="centres"],[data-view="users"],[data-view="settings"],[data-view="backup"]').forEach(el=>el.style.display=sessionRole==='admin'?'flex':'none');
+  document.querySelectorAll('[data-view="googleSync"]').forEach(el=>el.style.display='flex');
+  $('loginScreen').style.display='none';
+  document.body.classList.add('authenticated');
+  await loadAuthorisedData();
+  if(sessionRole==='admin')await loadUsers();
+  renderAll();showView('dashboard');
+  toast('Selamat datang, '+(currentUser.displayName||currentUser.email));
+ }catch(err){
+  idToken='';currentUser=null;
+  showLoginError(err.message||'Pengesahan gagal. Pastikan akaun telah didaftarkan dan aktif.');
+ }finally{$('googleSignInButton').style.opacity='1'}
 }
-function escapeHtml(value){ return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-window.addEventListener('load', initialiseGoogleSignIn);
+async function loadAuthorisedData(){
+ const result=await gasCall('apiBootstrap',idToken);
+ if(!result||!result.ok)throw new Error(result&&result.error?result.error:'Tidak dapat memuatkan data.');
+ await clearLocalRecords();
+ for(const a of (result.activities||[]))await put('activities',a);
+ for(const p of (result.posts||[]))await put('posts',p);
+ await reload();
+}
+async function clearLocalRecords(){
+ for(const a of await all('activities'))await del('activities',a.id);
+ for(const p of await all('posts'))await del('posts',p.id);
+}
+async function logoutUser(){
+ if(!confirm('Log keluar daripada ALAF Activity Hub?'))return;
+ idToken='';currentUser=null;sessionRole=null;sessionEmail='';sessionCentre='';activeCentre='ALL';usersCache=[];
+ await clearLocalRecords();await reload();
+ $('activeCentreSelect').disabled=false;$('activeCentreSelect').style.display='';
+ document.body.classList.remove('authenticated');$('loginScreen').style.display='grid';
+ if(window.google&&google.accounts&&google.accounts.id)google.accounts.id.disableAutoSelect();
+ $('loginError').classList.remove('show');
+}
+
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('activities'))d.createObjectStore('activities',{keyPath:'id'});if(!d.objectStoreNames.contains('posts'))d.createObjectStore('posts',{keyPath:'id'});if(!d.objectStoreNames.contains('settings'))d.createObjectStore('settings',{keyPath:'key'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+function store(name,mode='readonly'){return db.transaction(name,mode).objectStore(name)}
+function all(name){return new Promise((res,rej)=>{const r=store(name).getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error)})}
+function put(name,obj){return new Promise((res,rej)=>{const r=store(name,'readwrite').put(obj);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
+function del(name,id){return new Promise((res,rej)=>{const r=store(name,'readwrite').delete(id);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
+function uid(){return 'A'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function fmtDate(s){if(!s)return '-';return new Date(s+'T00:00:00').toLocaleDateString('ms-MY',{day:'2-digit',month:'short',year:'numeric'})}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function selectCentre(code){activeCentre=code;$('activeCentreSelect').value=code;renderAll();showView('dashboard')}
+function scopedActivities(){return activeCentre==='ALL'?activities:activities.filter(a=>a.centre===activeCentre)}
+function scopedPosts(){return activeCentre==='ALL'?posts:posts.filter(p=>p.centre===activeCentre)}
+$('activeCentreSelect').addEventListener('change',e=>{activeCentre=e.target.value;renderAll()});
+function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('view-'+name).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('crumb').textContent=document.querySelector(`[data-view="${name}"]`).textContent.trim();$('sidebar').classList.remove('open');renderAll()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
+function statusClass(s){return s==='Diluluskan'?'approved':s==='Draf'?'draft':'pending'}
+function renderAll(){renderDashboard();renderActivities();renderCalendar();renderSocial();renderReports();renderCentres();renderGoogleInfo()}
+function renderCentres(){CENTRES.forEach(c=>{const el=$('count'+c);if(el)el.textContent=activities.filter(a=>a.centre===c).length+' aktiviti'});$('centreRows').innerHTML=CENTRES.map(c=>{const aa=activities.filter(a=>a.centre===c),pp=posts.filter(p=>p.centre===c);return `<tr><td><strong>${c}</strong></td><td>${aa.length}</td><td>${aa.reduce((n,a)=>n+(+a.participants||0),0)}</td><td>${pp.length}</td></tr>`}).join('')}
+function renderDashboard(){
+ const data=scopedActivities();
+ const now=new Date(), month=now.getMonth(),year=now.getFullYear();
+ $('mTotal').textContent=data.length;
+ $('mMonth').textContent=data.filter(a=>{let d=new Date(a.date+'T00:00:00');return d.getMonth()===month&&d.getFullYear()===year}).length;
+ $('mParticipants').textContent=data.reduce((n,a)=>n+(+a.participants||0),0).toLocaleString('ms-MY');
+ $('mPending').textContent=data.filter(a=>a.status!=='Diluluskan').length;
+ const months=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+ const counts=months.map((_,i)=>data.filter(a=>{let d=new Date(a.date+'T00:00:00');return d.getMonth()===i&&d.getFullYear()===year}).length);
+ const max=Math.max(1,...counts);
+ $('monthChart').innerHTML=counts.map((n,i)=>`<div class="bar-col"><div class="bar" title="${n} aktiviti" style="height:${Math.max(2,n/max*78)}%"></div><small>${months[i]}</small></div>`).join('');
+ const recent=[...data].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+ $('recentList').innerHTML=recent.length?recent.map(a=>{let d=new Date(a.date+'T00:00:00');return `<div class="recent-item"><div class="datebox"><div><b>${d.getDate()}</b>${d.toLocaleDateString('ms-MY',{month:'short'})}</div></div><div><strong>${esc(a.title)}</strong><small>${esc(a.centre)} · ${(+a.participants||0)} peserta</small></div></div>`}).join(''):'<div class="empty">Belum ada rekod aktiviti.</div>';
+ const centres=activeCentre==='ALL'?CENTRES:[activeCentre];$('centreSummary').innerHTML=centres.map(c=>`<span class="centre-chip"><i class="centre-dot"></i>${esc(c)} · ${data.filter(a=>a.centre===c).length} aktiviti</span>`).join(' ');
+}
+function renderActivities(){
+ const q=($('searchActivity')?.value||'').toLowerCase(),c=$('filterCentre')?.value||'',s=$('filterStatus')?.value||'';
+ const rows=scopedActivities().filter(a=>(!q||[a.title,a.location,a.officer,a.centre].join(' ').toLowerCase().includes(q))&&(!c||a.centre===c)&&(!s||a.status===s)).sort((a,b)=>b.date.localeCompare(a.date));
+ $('activityRows').innerHTML=rows.length?rows.map(a=>`<tr><td>${fmtDate(a.date)}</td><td><strong>${esc(a.title)}</strong><br><span class="sub">${esc(a.category||'')}</span></td><td>${esc(a.centre)}<br><span class="sub">${esc(a.location||'')}</span></td><td>${+a.participants||0}</td><td><span class="status ${statusClass(a.status)}">${esc(a.status)}</span></td><td><div class="actions"><button class="btn btn-light btn-sm" onclick="editActivity('${a.id}')">Edit</button><button class="btn btn-danger btn-sm" onclick="deleteActivity('${a.id}')">Padam</button></div></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Tiada rekod ditemui.</td></tr>';
+}
+$('searchActivity').addEventListener('input',renderActivities);$('filterCentre').addEventListener('change',renderActivities);$('filterStatus').addEventListener('change',renderActivities);
+function openActivity(a=null){
+ $('activityForm').reset();$('activityId').value=a?.id||'';
+ $('modalTitle').textContent=a?'Kemaskini aktiviti':'Daftar aktiviti baharu';
+ $('aDate').value=a?.date||new Date().toISOString().slice(0,10);
+ $('aTitle').value=a?.title||'';$('aCentre').value=a?.centre||(activeCentre!=='ALL'?activeCentre:'');
+ $('aLocation').value=a?.location||'';$('aCategory').value=a?.category||'Pendidikan dan Edu-Pelancongan';
+ $('aParticipants').value=a?.participants??0;$('aOfficer').value=a?.officer||'';
+ $('aOrganizer').value=a?.organizer||'';$('aDescription').value=a?.description||'';
+ $('aStatus').value=a?.status||'Draf';selectedPhotos=Array.isArray(a?.photos)?[...a.photos]:(a?.photo?[a.photo]:[]);selectedPhoto=selectedPhotos[0]||null;renderActivityPhotoGallery();updatePhotoFolderName();
+ const linkedPost=a?.postId?posts.find(p=>p.id===a.postId):posts.find(p=>p.activityId===a?.id&&p.status==='Draf');
+ $('aPostPlatform').value=linkedPost?.platform||'none';$('aPostCaption').value=linkedPost?.caption||'';
+ $('aPostCaption').dataset.custom=linkedPost?.caption?'true':'false';
+ $('activityModal').classList.add('show');refreshActivityPostPreview(false);
+}
+
+function activityAutoCaption(){
+ const title=$('aTitle').value.trim()||'Program / Aktiviti ALAF-UKM';
+ const desc=$('aDescription').value.trim()||'Program dan aktiviti anjuran ALAF-UKM.';
+ const centre=$('aCentre').value||'ALAF-UKM';
+ const location=$('aLocation').value.trim()||centre;
+ const date=$('aDate').value?fmtDate($('aDate').value):'';
+ const participants=$('aParticipants').value||'0';
+ const organizer=$('aOrganizer').value.trim();
+ const organizerLine=organizer?`\n🤝 Penganjur: ${organizer}`:'';
+ return `${title}\n\n${desc}\n\n📍 ${location}\n📅 ${date}\n👥 ${participants} peserta${organizerLine}\n\n#ALAFUKM #UKM #MakmalAlami #Kelestarian #Penyelidikan`;
+}
+function currentActivityPhotos(){return selectedPhotos.length?selectedPhotos:(selectedPhoto?[selectedPhoto]:[])}
+function renderPreviewImages(id,photos){const el=$(id);if(!el)return;const list=(photos||[]).filter(Boolean);if(!list.length){el.textContent='Gambar aktiviti akan dipaparkan di sini';return}el.innerHTML=list.map((src,i)=>`<img src="${src}" alt="Gambar aktiviti ${i+1}" loading="lazy">`).join('')}
+function setPreviewImage(id){renderPreviewImages(id,currentActivityPhotos())}
+function makeDriveFolderName(){const rawDate=$('aDate').value,centre=$('aCentre').value,title=$('aTitle').value.trim();if(!rawDate||!centre||!title)return '';const [y,m,d]=rawDate.split('-');const safeTitle=title.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,70);return `${d}${m}${y}_${centre}_${safeTitle||'AKTIVITI'}`}
+function updatePhotoFolderName(){const el=$('photoFolderName');if(!el)return;const folder=makeDriveFolderName();el.textContent=folder?`Folder Google Drive: ${folder}`:'Nama folder Google Drive akan dijana selepas tarikh, pusat dan tajuk diisi.'}
+function renderActivityPhotoGallery(){const el=$('photoGallery');if(!el)return;const photos=currentActivityPhotos();el.innerHTML=photos.map((src,i)=>`<div class="photo-gallery-item"><img src="${src}" alt="Gambar ${i+1}"><small class="sub">Gambar ${i+1}</small><button type="button" onclick="removeActivityPhoto(${i})">Buang gambar</button></div>`).join('');const hint=$('photoHint');if(hint)hint.textContent=photos.length?`${photos.length} gambar dipilih. Maksimum 10 gambar, 5MB setiap satu.`:'Maksimum 10 gambar, 5MB setiap satu. Had jumlah muat naik 20MB.'}
+function removeActivityPhoto(index){selectedPhotos.splice(index,1);selectedPhoto=selectedPhotos[0]||null;renderActivityPhotoGallery();refreshActivityPostPreview(false)}
+function refreshActivityPostPreview(fillCaption=false){
+ const platform=$('aPostPlatform').value,enabled=platform!=='none';
+ $('aPostCaptionWrap').style.display=enabled?'block':'none';
+ $('aPostPreviewGrid').style.display=enabled?'grid':'none';
+ if(!enabled)return;
+ if(fillCaption||!$('aPostCaption').value.trim()||$('aPostCaption').dataset.custom!=='true')$('aPostCaption').value=activityAutoCaption();
+ const caption=$('aPostCaption').value||'Pratonton kapsyen posting.';
+ $('aFbPreview').textContent=caption;$('aIgPreview').textContent=caption;
+ setPreviewImage('aFbImage');setPreviewImage('aIgImage');
+ $('aFbCard').classList.toggle('is-muted',platform==='Instagram');
+ $('aIgCard').classList.toggle('is-muted',platform==='Facebook');
+}
+$('aPostPlatform').addEventListener('change',()=>refreshActivityPostPreview(false));
+$('aPostCaption').addEventListener('input',()=>{$('aPostCaption').dataset.custom='true';refreshActivityPostPreview(false)});
+function regenerateActivityCaption(){$('aPostCaption').dataset.custom='false';refreshActivityPostPreview(true);toast('Kapsyen dijana semula daripada maklumat aktiviti.')}
+['aTitle','aDate','aLocation','aDescription','aParticipants','aCentre','aOrganizer'].forEach(id=>$(id).addEventListener('input',()=>{refreshActivityPostPreview(false);updatePhotoFolderName()}));
+
+function closeActivity(){$('activityModal').classList.remove('show')}
+function editActivity(id){const a=activities.find(x=>x.id===id);if(a)openActivity(a)}
+$('aPhoto').addEventListener('change',async e=>{
+ const files=Array.from(e.target.files||[]);if(!files.length)return;
+ if(files.length>10){toast('Maksimum 10 gambar bagi satu aktiviti.');e.target.value='';return}
+ if(files.some(f=>f.size>5*1024*1024)){toast('Setiap gambar mestilah tidak melebihi 5MB.');e.target.value='';return}
+ if(files.reduce((n,f)=>n+f.size,0)>20*1024*1024){toast('Jumlah saiz gambar tidak boleh melebihi 20MB bagi satu aktiviti.');e.target.value='';return}
+ try{const readFile=file=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Gagal membaca '+file.name));reader.readAsDataURL(file)});selectedPhotos=await Promise.all(files.map(readFile));selectedPhoto=selectedPhotos[0]||null;renderActivityPhotoGallery();refreshActivityPostPreview(false);toast(selectedPhotos.length+' gambar berjaya dimuatkan untuk pratonton.')}catch(err){toast(err.message||'Gagal memuatkan gambar.')}
+});
+$('activityForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!CENTRES.includes($('aCentre').value)){toast('Sila pilih PPTC, PPBF, PPL atau EKOMAR.');return}
+ const id=$('activityId').value||uid(),old=activities.find(x=>x.id===id);
+ const now=new Date().toISOString(),platform=$('aPostPlatform').value;
+ const linkedPost=old?.postId?posts.find(p=>p.id===old.postId):posts.find(p=>p.activityId===id);
+ const a={id,centreId:$('aCentre').value,title:$('aTitle').value.trim(),date:$('aDate').value,centre:$('aCentre').value,
+ location:$('aLocation').value.trim(),category:$('aCategory').value,participants:+$('aParticipants').value||0,
+ officer:$('aOfficer').value.trim(),organizer:$('aOrganizer').value.trim(),description:$('aDescription').value.trim(),
+ status:$('aStatus').value,photo:selectedPhoto,photos:currentActivityPhotos(),photoFolderName:makeDriveFolderName(),updatedAt:now,createdAt:old?.createdAt||now,postId:old?.postId||linkedPost?.id||''};
+ await put('activities',a);
+ if(platform!=='none'){
+  const post={id:linkedPost?.id||a.postId||uid(),centreId:a.centre,centre:a.centre,activityId:a.id,activityTitle:a.title,
+   platform,caption:$('aPostCaption').value.trim()||activityAutoCaption(),scheduledAt:linkedPost?.scheduledAt||'',
+   status:linkedPost?.status==='Diluluskan'?'Menunggu Kelulusan':(linkedPost?.status==='Diterbitkan'?'Diterbitkan':'Menunggu Kelulusan'),submittedAt:linkedPost?.submittedAt||now,createdAt:linkedPost?.createdAt||now,updatedAt:now};
+  a.postId=post.id;await put('activities',a);await put('posts',post);
+ }else if(linkedPost&&linkedPost.status==='Draf'){
+  await del('posts',linkedPost.id);a.postId='';await put('activities',a);
+ }else if(linkedPost&&linkedPost.status!=='Draf'){
+  a.postId=linkedPost.id;await put('activities',a);
+ }
+ await reload();closeActivity();
+ toast(platform==='none'?'Rekod aktiviti berjaya disimpan.':'Aktiviti disimpan. Posting dihantar kepada Admin untuk kelulusan.');
+});
+async function deleteActivity(id){if(!confirm('Padam rekod aktiviti ini?'))return;await del('activities',id);await reload();toast('Rekod dipadam.')}
+function renderCalendar(){const y=calendarDate.getFullYear(),m=calendarDate.getMonth();$('calendarTitle').textContent=calendarDate.toLocaleDateString('ms-MY',{month:'long',year:'numeric'});const list=scopedActivities().filter(a=>{let d=new Date(a.date+'T00:00:00');return d.getMonth()===m&&d.getFullYear()===y}).sort((a,b)=>a.date.localeCompare(b.date));$('calendarList').innerHTML=list.length?list.map(a=>`<div class="recent-item"><div class="datebox"><div><b>${new Date(a.date+'T00:00:00').getDate()}</b>${new Date(a.date+'T00:00:00').toLocaleDateString('ms-MY',{month:'short'})}</div></div><div><strong>${esc(a.title)}</strong><small>${esc(a.centre)} · ${esc(a.location||'Lokasi belum dinyatakan')} · ${esc(a.status)}</small></div></div>`).join(''):'<div class="empty">Tiada aktiviti pada bulan ini.</div>'}
+function changeMonth(n){calendarDate.setMonth(calendarDate.getMonth()+n);renderCalendar()}
+function generateCaption(){const a=scopedActivities().find(x=>x.id===$('socialActivity').value);if(!a){toast('Pilih rekod aktiviti dahulu.');return}const organizerLine=a.organizer?`\n🤝 Penganjur: ${a.organizer}`:'';const cap=`${a.title}\n\n${a.description||'Program dan aktiviti anjuran ALAF-UKM.'}\n\n📍 ${a.location||a.centre}\n📅 ${fmtDate(a.date)}\n👥 ${a.participants} peserta${organizerLine}\n\n#ALAFUKM #UKM #MakmalAlami #Kelestarian #Penyelidikan`; $('socialCaption').value=cap;updatePreview();toast('Kapsyen berjaya dijana.')}
+function updatePreview(){const v=$('socialCaption').value||'Kapsyen posting akan dipaparkan di sini.';$('fbPreview').textContent=v;$('igPreview').textContent=v;const a=scopedActivities().find(x=>x.id===$('socialActivity').value);const photos=a?(Array.isArray(a.photos)&&a.photos.length?a.photos:(a.photo?[a.photo]:[])):[];['socialImage','igImage'].forEach(id=>renderPreviewImages(id,photos))}
+$('socialCaption').addEventListener('input',updatePreview);$('socialActivity').addEventListener('change',updatePreview);
+async 
+async function savePost(){
+ if(activeCentre==='ALL'){toast('Sila pilih satu pusat dahulu pada pemilih pusat di bahagian atas.');return}
+ const a=scopedActivities().find(x=>x.id===$('socialActivity').value);
+ if(!a){toast('Sila pilih aktiviti.');return}
+ const caption=$('socialCaption').value.trim();if(!caption){toast('Sila masukkan kapsyen.');return}
+ const date=$('socialDate').value;if(!date){toast('Sila tetapkan tarikh dan masa cadangan.');return}
+ const now=new Date().toISOString();
+ const p={id:uid(),centreId:a.centre,centre:a.centre,activityId:a.id,activityTitle:a.title,platform:$('socialPlatform').value,caption,scheduledAt:date,status:'Menunggu Kelulusan',submittedAt:now,createdAt:now,updatedAt:now};
+ await put('posts',p);await reload();toast('Posting dihantar kepada Admin untuk semakan dan kelulusan.');
+}
+function renderSocial(){
+ const sel=$('socialActivity'),current=sel.value;
+ if($('socialCentreLabel'))$('socialCentreLabel').textContent=activeCentre==='ALL'?'Semua pusat (pilih pusat khusus untuk menapis)':'Pusat '+activeCentre;
+ sel.innerHTML='<option value="">Pilih rekod aktiviti</option>'+scopedActivities().map(a=>`<option value="${a.id}">${esc(a.title)}</option>`).join('');
+ if(scopedActivities().some(a=>a.id===current))sel.value=current;
+ const list=[...scopedPosts()].sort((a,b)=>(a.scheduledAt||'').localeCompare(b.scheduledAt||''));
+ const pending=list.filter(p=>p.status==='Menunggu Kelulusan');
+ $('pendingApprovalCount').textContent=pending.length+' menunggu kelulusan';
+ $('approvalQueue').innerHTML=pending.length?pending.map(p=>`<div class="approval-item">
+  <div><b>${esc(p.activityTitle||'Aktiviti')}</b><div class="approval-meta">${esc(p.centre||p.centreId||'')} · ${esc(p.platform)}<br>${p.submittedAt?'Dihantar '+new Date(p.submittedAt).toLocaleString('ms-MY'):''}</div></div>
+  <div><span class="approval-pill">MENUNGGU KELULUSAN</span><div class="approval-meta">${p.scheduledAt?'Cadangan: '+new Date(p.scheduledAt).toLocaleString('ms-MY'):'Belum ditetapkan'}</div></div>
+  <div class="approval-actions"><button class="btn btn-light btn-sm" onclick="openPostReview('${p.id}')">Semak / Edit</button><button class="btn btn-teal btn-sm" onclick="quickApprovePost('${p.id}')">Luluskan</button></div>
+ </div>`).join(''):'<div class="empty">Tiada posting yang menunggu kelulusan Admin.</div>';
+ $('postCount').textContent=list.length+' rekod';
+ $('postList').innerHTML=list.length?list.map(p=>`<div class="schedule-row"><div><b>${esc(p.activityTitle)}</b><div class="sub">${esc(p.platform)} · ${esc(p.centre||'')}</div></div><div>${p.scheduledAt?new Date(p.scheduledAt).toLocaleString('ms-MY'):'Belum dijadualkan'}</div><div><span class="status ${p.status==='Draf'?'draft':p.status==='Diluluskan'?'approved':'pending'}">${esc(p.status)}</span></div><div class="actions">${p.status==='Menunggu Kelulusan'?`<button class="btn btn-light btn-sm" onclick="openPostReview('${p.id}')">Semak</button>`:''}<button class="btn btn-danger btn-sm" onclick="deletePost('${p.id}')">Padam</button></div></div>`).join(''):'<div class="empty">Belum ada jadual posting.</div>';
+ updatePreview();
+}
+function openPostReview(id){
+ const p=posts.find(x=>x.id===id);if(!p){toast('Rekod posting tidak ditemui.');return}
+ $('reviewPostId').value=p.id;$('reviewCentre').value=p.centre||p.centreId||'';
+ $('reviewActivity').value=p.activityTitle||'';
+ $('reviewPlatform').value=p.platform||'Facebook + Instagram';
+ $('reviewSchedule').value=p.scheduledAt||'';
+ $('reviewCaption').value=p.caption||'';
+ $('postReviewModal').classList.add('show');
+}
+function closePostReview(){$('postReviewModal').classList.remove('show')}
+async function saveReviewedPost(approve=false){
+ const id=$('reviewPostId').value,p=posts.find(x=>x.id===id);if(!p)return;
+ const now=new Date().toISOString(),caption=$('reviewCaption').value.trim();
+ if(!caption){toast('Kapsyen tidak boleh kosong.');return}
+ p.platform=$('reviewPlatform').value;p.caption=caption;p.scheduledAt=$('reviewSchedule').value;
+ p.status=approve?'Diluluskan':'Menunggu Kelulusan';p.updatedAt=now;
+ if(approve){p.approvedAt=now;p.approvedBy='Admin';}
+ else{p.adminEditedAt=now;p.adminEditedBy='Admin';}
+ await put('posts',p);await reload();closePostReview();
+ toast(approve?'Posting telah diluluskan. Ia sedia untuk proses penerbitan.':'Suntingan Admin berjaya disimpan.');
+}
+$('postReviewForm').addEventListener('submit',async e=>{e.preventDefault();await saveReviewedPost(false)});
+async function approveReviewedPost(){await saveReviewedPost(true)}
+async function quickApprovePost(id){
+ const p=posts.find(x=>x.id===id);if(!p)return;
+ if(!confirm('Luluskan posting ini tanpa suntingan tambahan?'))return;
+ p.status='Diluluskan';p.approvedAt=new Date().toISOString();p.approvedBy='Admin';p.updatedAt=p.approvedAt;
+ await put('posts',p);await reload();toast('Posting diluluskan dan sedia untuk proses penerbitan.');
+}
+async function deletePost(id){if(!confirm('Padam posting ini?'))return;await del('posts',id);await reload();toast('Posting dipadam.')}
+function renderReports(){const data=scopedActivities();$('rTotal').textContent=data.length;$('rParticipants').textContent=data.reduce((n,a)=>n+(+a.participants||0),0);$('rApproved').textContent=data.filter(a=>a.status==='Diluluskan').length;$('rCentres').textContent=new Set(data.map(a=>a.centre)).size;$('reportRows').innerHTML=data.length?[...data].sort((a,b)=>b.date.localeCompare(a.date)).map(a=>`<tr><td>${fmtDate(a.date)}</td><td>${esc(a.title)}</td><td>${esc(a.centre)}</td><td>${esc(a.category)}</td><td>${+a.participants||0}</td><td>${esc(a.status)}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">Belum ada laporan.</td></tr>'}
+function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function backupJSON(){const data={app:'ALAF Activity Hub',version:1,exportedAt:new Date().toISOString(),activities,posts};download('ALAF-Activity-Backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(data,null,2),'application/json');toast('Backup JSON dimuat turun.')}
+function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+function exportCSV(){const headers=['ID','Tarikh','Nama Aktiviti','Pusat','Lokasi','Kategori','Peserta','Pegawai','Penganjur','Ringkasan','Status'];const rows=scopedActivities().map(a=>[a.id,a.date,a.title,a.centre,a.location,a.category,a.participants,a.officer,a.organizer,a.description,a.status]);const csv='\ufeff'+[headers,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n');download('ALAF-Activity-Report-'+new Date().toISOString().slice(0,10)+'.csv',csv,'text/csv;charset=utf-8');toast('Fail CSV berjaya dieksport.')}
+async function importJSON(){const f=$('importFile').files[0];if(!f){toast('Pilih fail JSON dahulu.');return}try{const data=JSON.parse(await f.text());if(!Array.isArray(data.activities)||!Array.isArray(data.posts))throw new Error('Format backup tidak sah');if($('importMode').value==='replace'){if(!confirm('Gantikan semua data sedia ada dengan backup ini?'))return;for(const a of activities)await del('activities',a.id);for(const p of posts)await del('posts',p.id)}const existingA=new Set((await all('activities')).map(x=>x.id)),existingP=new Set((await all('posts')).map(x=>x.id));let n=0;for(const a of data.activities){if(!existingA.has(a.id)){await put('activities',a);n++}}for(const p of data.posts){if(!existingP.has(p.id))await put('posts',p)}await reload();toast(n+' rekod aktiviti diimport.')}catch(e){alert('Import gagal: '+e.message)}}
+async function clearData(){if(!confirm('AMARAN: Semua rekod aktiviti dan posting dalam browser ini akan dipadam. Pastikan backup dibuat dahulu. Teruskan?'))return;for(const a of activities)await del('activities',a.id);for(const p of posts)await del('posts',p.id);await reload();toast('Semua data setempat telah dipadam.')}
+async function saveSettings(){const obj={key:'profile',user:$('setUser').value,initial:$('setInitial').value,system:$('setSystem').value,org:$('setOrg').value};await put('settings',obj);$('userAvatar').textContent=obj.initial||'AD';toast('Tetapan disimpan.')}
+async function reload(){activities=await all('activities');posts=await all('posts');renderAll()}
+
+// Authenticated Google Apps Script bridge. All calls carry the Google ID token.
+function getGoogleConfig(){return {}}
+function saveGoogleConfig(){toast('Konfigurasi backend ditetapkan oleh pentadbir Apps Script.')}
+async function testGoogleConnection(){
+ try{const r=await gasCall('apiBootstrap',idToken);if(!r||!r.ok)throw new Error(r&&r.error||'Sambungan gagal');$('googleStatus').textContent='Disahkan';$('googleStatus').className='status approved';toast('Sesi disahkan dan pangkalan data boleh dicapai.')}
+ catch(e){$('googleStatus').textContent='Gagal';$('googleStatus').className='status draft';alert(e.message)}
+}
+async function syncGoogleNow(){
+ if(!idToken){toast('Sila log masuk semula.');return}
+ const btn=document.querySelector('[onclick="syncGoogleNow()"]');if(btn){btn.disabled=true;btn.textContent='Sedang sync...'}
+ try{
+  for(const a of activities)await gasCall('apiUpsertActivity',idToken,a);
+  for(const p of posts)await gasCall('apiUpsertPost',idToken,p);
+  await loadAuthorisedData();
+  localStorage.setItem('alaf_last_sync',new Date().toISOString());
+  $('googleStatus').textContent='Bersambung';$('googleStatus').className='status approved';
+  toast('Penyegerakan selamat selesai.');
+ }catch(e){alert('Penyegerakan gagal: '+e.message)}
+ finally{if(btn){btn.disabled=false;btn.textContent='⇅ Sync sekarang'}renderGoogleInfo()}
+}
+function renderGoogleInfo(){
+ if(!$('localCount'))return;
+ $('localCount').textContent=activities.length+' aktiviti · '+posts.length+' posting';
+ const t=localStorage.getItem('alaf_last_sync');$('lastSync').textContent=t?new Date(t).toLocaleString('ms-MY'):'Belum disegerakkan';
+ if($('syncModePill'))$('syncModePill').textContent=t?'● Google disegerakkan':'● Sesi disahkan';
+ if($('googleStatus')){$('googleStatus').textContent=idToken?'Sesi disahkan':'Belum log masuk';$('googleStatus').className='status '+(idToken?'approved':'draft')}
+}
+
+// User management: every read/write is authorised again by the backend.
+async function loadUsers(){
+ if(sessionRole!=='admin'||!idToken)return;
+ try{
+  const result=await gasCall('apiListUsers',idToken);
+  usersCache=result.users||[];renderUsers();
+ }catch(e){$('userRows').innerHTML='<tr><td colspan="6" class="empty">'+esc(e.message)+'</td></tr>'}
+}
+function renderUsers(){
+ if(!$('userRows'))return;
+ $('userRows').innerHTML=usersCache.map(u=>{
+  const status=u.active?'<span class="status approved">Aktif</span>':'<span class="status draft">Tidak aktif</span>';
+  const centres=(u.centreIds||[]).join(', ');
+  return `<tr><td><strong>${esc(u.displayName||'-')}</strong></td><td>${esc(u.email)}</td><td>${esc(u.role)}</td><td>${esc(centres)}</td><td>${status}</td><td><div class="actions"><button class="btn btn-light btn-sm" onclick="editUser(decodeURIComponent('${encodeURIComponent(u.email)}'))">Edit</button><button class="btn btn-light btn-sm" onclick="toggleUserStatus(decodeURIComponent('${encodeURIComponent(u.email)}'),${!u.active})">${u.active?'Nyahaktif':'Aktifkan'}</button></div></td></tr>`;
+ }).join('')||'<tr><td colspan="6" class="empty">Belum ada pengguna didaftarkan.</td></tr>';
+}
+function resetUserForm(){
+ editingUserEmail='';
+ $('userForm').reset();$('userEmail').disabled=false;$('userActive').checked=true;$('userRole').value='USER';$('userCentre').disabled=false;
+ $('userFormTitle').textContent='Daftar pengguna baharu';$('userSaveBtn').textContent='Simpan pengguna';
+}
+function editUser(email){
+ const u=usersCache.find(x=>x.email.toLowerCase()===email.toLowerCase());if(!u)return;
+ editingUserEmail=u.email;$('userEmail').value=u.email;$('userEmail').disabled=true;
+ $('userDisplayName').value=u.displayName||'';$('userRole').value=u.role;
+ $('userCentre').value=(u.centreIds||[])[0]||'PPTC';$('userCentre').disabled=u.role==='ADMIN';
+ $('userActive').checked=!!u.active;$('userFormTitle').textContent='Kemaskini pengguna';$('userSaveBtn').textContent='Simpan perubahan';
+ $('userForm').scrollIntoView({behavior:'smooth',block:'center'});
+}
+$('userRole')?.addEventListener('change',()=>{$('userCentre').disabled=$('userRole').value==='ADMIN'});
+async function saveUserForm(event){
+ event.preventDefault();if(sessionRole!=='admin')return;
+ const payload={email:$('userEmail').value.trim().toLowerCase(),displayName:$('userDisplayName').value.trim(),role:$('userRole').value,centreId:$('userCentre').value,active:$('userActive').checked};
+ try{
+  await gasCall('apiSaveUser',idToken,payload);toast('Maklumat pengguna berjaya disimpan.');resetUserForm();await loadUsers();
+ }catch(e){alert('Tidak dapat menyimpan pengguna: '+e.message)}
+}
+async function toggleUserStatus(email,active){
+ const u=usersCache.find(x=>x.email.toLowerCase()===email.toLowerCase());if(!u)return;
+ const label=active?'aktifkan':'nyahaktifkan';if(!confirm('Anda pasti mahu '+label+' akaun '+email+'?'))return;
+ try{await gasCall('apiSetUserStatus',idToken,email,active);toast('Status akaun dikemaskini.');await loadUsers()}
+ catch(e){alert('Tidak dapat mengubah status akaun: '+e.message)}
+}
+
+async function init(){try{db=await openDB();await reload();$('activeCentreSelect').value=activeCentre;const s=await all('settings'),p=s.find(x=>x.key==='profile');if(p){$('setUser').value=p.user||'';$('setInitial').value=p.initial||'';$('setSystem').value=p.system||'ALAF Activity Hub';$('setOrg').value=p.org||'ALAF (Pusat Pengurusan Makmal Alami dan Fizikal UKM), UKM';$('userAvatar').textContent=p.initial||'AD'}$('socialDate').value=new Date(Date.now()+3600000).toISOString().slice(0,16)}catch(e){alert('Browser tidak membenarkan IndexedDB. Sila buka menggunakan versi terkini Chrome atau Edge. '+e.message)}}
+init().then(()=>initialiseGoogleSignIn());
 </script>
 </body>
 </html>
-
