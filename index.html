@@ -352,8 +352,6 @@ let usersCache = [];
 let editingUserEmail = '';
 
 function showLoginError(message){$('loginError').textContent=message;$('loginError').classList.add('show')}
-// GitHub Pages -> Apps Script iframe bridge. Backend kekal projek produksi yang sama.
-
 // GitHub Pages -> Apps Script iframe bridge.
 const bridgeFrame = document.createElement('iframe');
 bridgeFrame.title = 'ALAF backend bridge';
@@ -365,13 +363,8 @@ let bridgeReady = false;
 const bridgeQueue = new Map();
 let bridgeSeq = 0;
 
-// Pasang listener SEBELUM iframe dimuatkan.
+// Pasang listener sebelum iframe dimuatkan untuk mengelakkan race condition.
 window.addEventListener('message', event => {
-  // Hanya terima mesej daripada iframe bridge kita sendiri.
-  if (event.source !== bridgeFrame.contentWindow) return;
-
-  // Apps Script mungkin menggunakan domain script.google.com
-  // atau domain iframe dinamik berakhiran -script.googleusercontent.com.
   const validOrigin =
     event.origin === 'https://script.google.com' ||
     /^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/i.test(event.origin);
@@ -386,16 +379,11 @@ window.addEventListener('message', event => {
     return;
   }
 
-  if (msg.type === 'ALAF_RPC_RESULT' &&
-      bridgeQueue.has(msg.requestId)) {
+  if (msg.type === 'ALAF_RPC_RESULT' && bridgeQueue.has(msg.requestId)) {
     const pending = bridgeQueue.get(msg.requestId);
     bridgeQueue.delete(msg.requestId);
-
-    if (msg.ok) {
-      pending.resolve(msg.result);
-    } else {
-      pending.reject(new Error(msg.error || 'Ralat backend.'));
-    }
+    if (msg.ok) pending.resolve(msg.result);
+    else pending.reject(new Error(msg.error || 'Ralat backend.'));
   }
 });
 
@@ -409,14 +397,10 @@ function gasCall(method, ...args) {
     }
 
     const requestId = 'r' + (++bridgeSeq) + '_' + Date.now();
-
-    bridgeQueue.set(requestId, {resolve, reject});
+    bridgeQueue.set(requestId, { resolve, reject });
 
     bridgeFrame.contentWindow.postMessage({
-      type: 'ALAF_RPC',
-      requestId,
-      method,
-      args
+      type: 'ALAF_RPC', requestId: requestId, method: method, args: args
     }, '*');
 
     setTimeout(() => {
@@ -430,7 +414,7 @@ function gasCall(method, ...args) {
   });
 }
 
-// Muatkan iframe selepas listener disediakan.
+// Muatkan iframe selepas listener tersedia.
 bridgeFrame.src = GAS_BRIDGE_URL;
 document.body.appendChild(bridgeFrame);
 
